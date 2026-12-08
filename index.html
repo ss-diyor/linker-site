@@ -277,6 +277,7 @@
     .track a .n { font-size: .6rem; color: var(--dim); width: 1.4em; transition: color .2s; }
     .track a .ic { width: 15px; height: 15px; opacity: .7; }
     .track a .ic-img { object-fit: contain; border-radius: 2px; }
+    [data-theme="light"] .track a .ic-img { filter: invert(1) contrast(1.15); }
     .track a .go { margin-left: auto; font-size: .7rem; opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .3s var(--ease); }
     .track a.active { color: var(--text); }
     .track a.active .n { color: var(--accent); }
@@ -506,6 +507,17 @@
     <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
   </svg>
 
+  <header class="top">
+    <div class="wrap nav">
+      <span aria-hidden="true"></span>
+      <div class="nav-right">
+        <button class="icon-btn" id="themeBtn" aria-label="Yorug‘ ko‘rinishga o‘tish" title="Light theme">
+          <svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
   <main class="wrap">
     <!-- ═════════ Hero ═════════ -->
     <section class="hero">
@@ -685,6 +697,21 @@
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { threshold: 0.12 });
     $$('.reveal').forEach(el => io.observe(el));
+
+    /* ── theme toggle ── */
+    const themeBtn = $('#themeBtn'), metaTheme = $('meta[name="theme-color"]');
+    function syncThemeUI() {
+      const dark = root.dataset.theme !== 'light';
+      themeBtn.setAttribute('aria-label', dark ? 'Yorug‘ ko‘rinishga o‘tish' : 'Qorong‘i ko‘rinishga o‘tish');
+      themeBtn.title = dark ? 'Light theme' : 'Dark theme';
+      metaTheme.content = dark ? '#05061a' : '#f7f7fc';
+    }
+    syncThemeUI();
+    themeBtn.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+      syncThemeUI();
+    });
 
     /* ── typewriter ── */
     const phrases = ['CSPU, Class of ’30 talabasi', 'dasturlash, grafik dizayn va AI o‘rganyapman', 'kino ko‘raman, kitob o‘qiyman', 'yangi narsalarni sinab ko‘raman'];
