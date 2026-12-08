@@ -13,7 +13,7 @@
 
   const render = (events) => {
     if (!events.length) return;
-    list.innerHTML = events.map((event) => `<li class="timeline-item reveal visible${event.is_current ? ' timeline-current' : ''}"><div class="timeline-point" aria-hidden="true"></div><div class="timeline-content"><time datetime="${escapeHtml(dateValue(event))}">${escapeHtml(dateLabel(event))}</time><h3>${escapeHtml(event.title)}</h3><p>${escapeHtml(event.description)}</p></div></li>`).join('');
+    list.innerHTML = events.map((event) => `<li class="reveal in${event.is_current ? ' current' : ''}"><time datetime="${escapeHtml(dateValue(event))}">${escapeHtml(dateLabel(event))}</time><div><h3>${escapeHtml(event.title)}</h3><p>${escapeHtml(event.description)}</p></div></li>`).join('');
   };
 
   db.from('timeline_events')
