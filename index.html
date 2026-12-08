@@ -276,6 +276,7 @@
     }
     .track a .n { font-size: .6rem; color: var(--dim); width: 1.4em; transition: color .2s; }
     .track a .ic { width: 15px; height: 15px; opacity: .7; }
+    .track a .ic-img { object-fit: contain; border-radius: 2px; }
     .track a .go { margin-left: auto; font-size: .7rem; opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .3s var(--ease); }
     .track a.active { color: var(--text); }
     .track a.active .n { color: var(--accent); }
@@ -505,32 +506,10 @@
     <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
   </svg>
 
-  <!-- ═════════ Header ═════════ -->
-  <header class="top">
-    <div class="wrap nav">
-      <a href="/" class="logo" aria-label="Diyorbek Sultanov — bosh sahifa"><span class="logo-mark">d/</span>diyorsultanov</a>
-      <div class="nav-right">
-        <span class="pill" title="Toshkent vaqti"><span class="dot"></span><span class="loc">toshkent ·</span><b id="clock">--:--:--</b></span>
-        <button class="kbd-btn" id="openPalette" aria-label="Tezkor qidiruv"><span class="lbl">qidirish</span><kbd id="kbdHint">Ctrl K</kbd></button>
-        <a class="icon-btn" href="/chat" aria-label="Anonim chatni ochish" title="Anonim chat"><svg><use href="#i-chat"/></svg></a>
-        <button class="icon-btn" id="themeBtn" aria-label="Yorug‘ ko‘rinishga o‘tish" title="Light theme">
-          <svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg>
-        </button>
-
-        <aside class="invite" id="invite" aria-label="Chat taklifi">
-          <span class="invite-ic"><svg><use href="#i-chat"/></svg></span>
-          <a href="/chat"><strong>Suhbatga qo‘shiling</strong><span>Hamjamiyat chatiga kiring</span></a>
-          <button type="button" id="inviteClose" aria-label="Taklifni yopish">×</button>
-        </aside>
-      </div>
-    </div>
-  </header>
-
   <main class="wrap">
     <!-- ═════════ Hero ═════════ -->
     <section class="hero">
       <div>
-        <span class="eyebrow">diyorsultanov.uz</span>
         <h1 class="name" aria-label="Diyorbek Sultanov">
           <span class="row" aria-hidden="true"><span class="ch" style="--i:0">D</span><span class="ch" style="--i:1">i</span><span class="ch" style="--i:2">y</span><span class="ch" style="--i:3">o</span><span class="ch" style="--i:4">r</span><span class="ch" style="--i:5">b</span><span class="ch" style="--i:6">e</span><span class="ch" style="--i:7">k</span></span>
           <span class="row" aria-hidden="true"><span class="ch" style="--i:8">S</span><span class="ch" style="--i:9">u</span><span class="ch" style="--i:10">l</span><span class="ch" style="--i:11">t</span><span class="ch" style="--i:12">a</span><span class="ch" style="--i:13">n</span><span class="ch" style="--i:14">o</span><span class="ch" style="--i:15">v</span><span class="caret"></span></span>
@@ -540,8 +519,7 @@
         <p class="typer reveal" style="--d:.9s" aria-live="polite"><span>&gt; </span><span class="t" id="typer"></span><span class="cur"></span></p>
 
         <div class="cta reveal" style="--d:1s">
-          <a class="btn btn-primary" href="/about">O‘zim haqimda <span class="arr">→</span></a>
-          <a class="btn btn-ghost" href="/chat"><svg><use href="#i-chat"/></svg>Anonim chat</a>
+          <a class="btn btn-primary" href="/about">O‘zim haqimda</a>
         </div>
       </div>
 
@@ -558,11 +536,11 @@
               <a href="https://x.com/ozbekfarzandi" target="_blank" rel="noreferrer"><span class="n">05</span><svg class="ic"><use href="#i-x"/></svg>X<span class="go">↗</span></a>
               <a href="https://open.spotify.com/user/313bom6hthxk5sgbo5mr3lxzrkzu" target="_blank" rel="noreferrer"><span class="n">06</span><svg class="ic"><use href="#i-spotify"/></svg>Spotify<span class="go">↗</span></a>
               <a href="https://discord.com/users/zephyri.us" target="_blank" rel="noreferrer" title="Discord username: zephyri.us"><span class="n">07</span><svg class="ic"><use href="#i-discord"/></svg>Discord<span class="go">↗</span></a>
-              <a href="https://mutolaa.com/davra/profile/Sultanov" target="_blank" rel="noreferrer"><span class="n">08</span><svg class="ic"><use href="#i-book"/></svg>Mutolaa<span class="go">↗</span></a>
+              <a href="https://mutolaa.com/davra/profile/Sultanov" target="_blank" rel="noreferrer"><span class="n">08</span><img class="ic ic-img" src="/assets/mutolaa.png" alt="" aria-hidden="true">Mutolaa<span class="go">↗</span></a>
             </div>
           </nav>
         </div>
-        <div class="wheel-foot"><span>sudrang · aylantiring</span><span id="wheelIndex">01 / 08</span></div>
+        <div class="wheel-foot"><span id="wheelIndex">01 / 08</span></div>
       </div>
     </section>
   </main>
@@ -707,37 +685,6 @@
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { threshold: 0.12 });
     $$('.reveal').forEach(el => io.observe(el));
-
-    /* ── theme toggle ── */
-    const themeBtn = $('#themeBtn'), metaTheme = $('meta[name="theme-color"]');
-    function syncThemeUI() {
-      const dark = root.dataset.theme !== 'light';
-      themeBtn.setAttribute('aria-label', dark ? 'Yorug‘ ko‘rinishga o‘tish' : 'Qorong‘i ko‘rinishga o‘tish');
-      themeBtn.title = dark ? 'Light theme' : 'Dark theme';
-      metaTheme.content = dark ? '#05061a' : '#f7f7fc';
-    }
-    syncThemeUI();
-    themeBtn.addEventListener('click', () => {
-      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-      syncThemeUI();
-    });
-
-    /* ── chat invite popover ── */
-    const invite = $('#invite');
-    let dismissed = false;
-    try { dismissed = sessionStorage.getItem('inviteClosed') === '1'; } catch (e) {}
-    if (!dismissed) setTimeout(() => invite.classList.add('show'), 2200);
-    $('#inviteClose').addEventListener('click', () => {
-      invite.classList.remove('show');
-      try { sessionStorage.setItem('inviteClosed', '1'); } catch (e) {}
-    });
-
-    /* ── Tashkent clock ── */
-    const clock = $('#clock');
-    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tashkent', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-    const tickClock = () => clock.textContent = fmt.format(new Date());
-    tickClock(); setInterval(tickClock, 1000);
 
     /* ── typewriter ── */
     const phrases = ['CSPU, Class of ’30 talabasi', 'dasturlash, grafik dizayn va AI o‘rganyapman', 'kino ko‘raman, kitob o‘qiyman', 'yangi narsalarni sinab ko‘raman'];
@@ -908,7 +855,6 @@
       $('.p-item.sel', list)?.scrollIntoView({ block: 'nearest' });
     }
     function openP() { input.value = ''; sel = 0; render(); dlg.showModal(); input.focus(); }
-    $('#openPalette').addEventListener('click', openP);
     addEventListener('keydown', e => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dlg.open ? dlg.close() : openP(); }
       else if (e.key === '/' && !dlg.open && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); openP(); }
