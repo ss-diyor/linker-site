@@ -130,6 +130,9 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
+    .snow-layer { position: fixed; inset: 0; z-index: 20; width: 100%; height: 100%; pointer-events: none; opacity: .72; }
+    [data-theme="light"] .snow-layer { opacity: .58; }
+
     .wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 2rem; }
 
     /* ───────── Countdown ribbon ───────── */
@@ -501,6 +504,7 @@
   <div class="bg bg-grid" aria-hidden="true"></div>
   <div class="bg bg-spot" aria-hidden="true"></div>
   <div class="bg bg-noise" aria-hidden="true"></div>
+  <canvas class="snow-layer" id="snowLayer" aria-hidden="true"></canvas>
 
   <!-- ═════════ Icon sprite ═════════ -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -692,6 +696,7 @@
   <script src="/updates.js?v=enhanced-home-1"></script>
   <script src="/timeline.js?v=enhanced-home-2"></script>
   <script src="/countdown.js?v=countdown-ribbon-1"></script>
+  <script src="/snow.js?v=new-year-1"></script>
   <script src="/script.js"></script>
   <!-- Privacy-friendly analytics by Plausible -->
   <script async src="https://plausible.io/js/pa-1tvT8A7vmmUUFXAZjVNJw.js"></script>
