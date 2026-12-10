@@ -577,18 +577,17 @@
         <div class="wheel-wrap">
           <nav class="wheel" id="wheel" aria-label="Social media profillari">
             <div class="track" id="track">
-              <a href="https://www.linkedin.com/in/diyorbek-sultanov" target="_blank" rel="noreferrer"><span class="n">01</span><svg class="ic"><use href="#i-linkedin"/></svg>LinkedIn<span class="go">↗</span></a>
-              <a href="https://t.me/diyorsultanov" target="_blank" rel="noreferrer"><span class="n">02</span><svg class="ic"><use href="#i-telegram"/></svg>Telegram<span class="go">↗</span></a>
-              <a href="https://github.com/ss-diyor" target="_blank" rel="noreferrer"><span class="n">03</span><svg class="ic"><use href="#i-github"/></svg>Github<span class="go">↗</span></a>
-              <a href="https://boxd.it/ka3IV" target="_blank" rel="noreferrer"><span class="n">04</span><svg class="ic"><use href="#i-letterboxd"/></svg>Letterboxd<span class="go">↗</span></a>
-              <a href="https://x.com/ozbekfarzandi" target="_blank" rel="noreferrer"><span class="n">05</span><svg class="ic"><use href="#i-x"/></svg>X<span class="go">↗</span></a>
-              <a href="https://open.spotify.com/user/313bom6hthxk5sgbo5mr3lxzrkzu" target="_blank" rel="noreferrer"><span class="n">06</span><svg class="ic"><use href="#i-spotify"/></svg>Spotify<span class="go">↗</span></a>
-              <a href="https://discord.com/users/zephyri.us" target="_blank" rel="noreferrer" title="Discord username: zephyri.us"><span class="n">07</span><svg class="ic"><use href="#i-discord"/></svg>Discord<span class="go">↗</span></a>
-              <a href="https://mutolaa.com/davra/profile/Sultanov" target="_blank" rel="noreferrer"><span class="n">08</span><img class="ic ic-img" src="/assets/mutolaa.png" alt="" aria-hidden="true">Mutolaa<span class="go">↗</span></a>
+              <a href="https://www.linkedin.com/in/diyorbek-sultanov" target="_blank" rel="noreferrer"><svg class="ic"><use href="#i-linkedin"/></svg>LinkedIn<span class="go">↗</span></a>
+              <a href="https://t.me/diyorsultanov" target="_blank" rel="noreferrer"><svg class="ic"><use href="#i-telegram"/></svg>Telegram<span class="go">↗</span></a>
+              <a href="https://github.com/ss-diyor" target="_blank" rel="noreferrer"><svg class="ic"><use href="#i-github"/></svg>Github<span class="go">↗</span></a>
+              <a href="https://boxd.it/ka3IV" target="_blank" rel="noreferrer"><svg class="ic"><use href="#i-letterboxd"/></svg>Letterboxd<span class="go">↗</span></a>
+              <a href="https://x.com/ozbekfarzandi" target="_blank" rel="noreferrer"><svg class="ic"><use href="#i-x"/></svg>X<span class="go">↗</span></a>
+              <a href="https://open.spotify.com/user/313bom6hthxk5sgbo5mr3lxzrkzu" target="_blank" rel="noreferrer"><svg class="ic"><use href="#i-spotify"/></svg>Spotify<span class="go">↗</span></a>
+              <a href="https://discord.com/users/zephyri.us" target="_blank" rel="noreferrer" title="Discord username: zephyri.us"><svg class="ic"><use href="#i-discord"/></svg>Discord<span class="go">↗</span></a>
+              <a href="https://mutolaa.com/davra/profile/Sultanov" target="_blank" rel="noreferrer"><img class="ic ic-img" src="/assets/mutolaa.png" alt="" aria-hidden="true">Mutolaa<span class="go">↗</span></a>
             </div>
           </nav>
         </div>
-        <div class="wheel-foot"><span id="wheelIndex">01 / 08</span></div>
       </div>
     </section>
   </main>
@@ -769,17 +768,16 @@
 
     /* ── loupe wheel: endless loop + magnification + drag / wheel / momentum ── */
     (function wheelNav() {
-      const nav = $('#wheel'), track = $('#track'), idxEl = $('#wheelIndex');
+      const nav = $('#wheel'), track = $('#track');
       const AUTO = reduce ? 0 : 0.42, AUTO_HOVER = reduce ? 0 : 0.1, FRICTION = 0.93;
       let oneSetH = 0, y = 0, vel = 0, auto = AUTO, hover = false, focused = false;
-      let dragging = false, lastY = 0, lastT = 0, moved = 0, items = [], origCount = 0, lastIdx = '';
+      let dragging = false, lastY = 0, lastT = 0, moved = 0, items = [];
 
       const smooth = t => (t = Math.max(0, Math.min(1, t)), t * t * (3 - 2 * t));
       const wrap = v => oneSetH > 0 ? ((v - oneSetH) % oneSetH + oneSetH) % oneSetH + oneSetH : v;
 
       function init() {
         const orig = [...track.children];
-        origCount = orig.length;
         oneSetH = orig.reduce((s, a) => s + a.offsetHeight, 0);
         if (!oneSetH) return;
         const copies = Math.max(4, Math.ceil(nav.offsetHeight * 4 / oneSetH));
@@ -837,10 +835,6 @@
           if (d < bestD) { bestD = d; best = a; }
         }
         for (const a of items) a.classList.toggle('active', a === best);
-        if (best) {
-          const s = `${String(items.indexOf(best) % origCount + 1).padStart(2, '0')} / ${String(origCount).padStart(2, '0')}`;
-          if (s !== lastIdx) idxEl.textContent = lastIdx = s;
-        }
         requestAnimationFrame(tick);
       }
       (document.fonts ? document.fonts.ready : Promise.resolve()).then(init);
