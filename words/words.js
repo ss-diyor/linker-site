@@ -1,0 +1,17 @@
+(() => {
+  if (!window.supabaseClient && window.supabase && window.supabaseConfig) window.supabaseClient = window.supabase.createClient(window.supabaseConfig.url, window.supabaseConfig.publishableKey);
+  const list = document.querySelector('#words-list'), search = document.querySelector('#word-search');
+  const count = document.querySelector('#words-count'), queryEl = document.querySelector('#words-query'), index = document.querySelector('#letter-index');
+  let words = [], query = '';
+  const esc = (v='') => String(v).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+  const arr = v => Array.isArray(v) ? v : String(v || '').split('\n').map(x=>x.trim()).filter(Boolean);
+  function renderIndex() { const letters=[...new Set(words.map(x=>(x.word||'').trim().charAt(0).toUpperCase()).filter(Boolean))].sort(); index.innerHTML=letters.map(l=>`<button type="button" data-letter="${esc(l)}">${esc(l)}</button>`).join(''); }
+  function render() {
+    const q=query.trim().toLowerCase(); const filtered=words.filter(x=>!q || [x.word,x.definition,x.part_of_speech,x.level,...arr(x.synonyms),...arr(x.antonyms)].join(' ').toLowerCase().includes(q));
+    count.textContent=`${filtered.length} ${filtered.length===1?'entry':'entries'}`; queryEl.textContent=q?`for “${q}”`:'';
+    if (!filtered.length) { list.innerHTML='<div class="words-empty">No words found. Try another search.</div>'; return; }
+    list.innerHTML=filtered.map(x=>{ const examples=arr(x.examples), syn=arr(x.synonyms), ant=arr(x.antonyms); return `<article class="word-entry" id="word-${esc(String(x.word).toLowerCase().replace(/[^a-z0-9]+/g,'-'))}"><div class="word-title-row"><h2 class="word-title">${esc(x.word)}</h2>${x.pronunciation?`<span class="word-pronunciation">/${esc(x.pronunciation)}/</span>`:''}</div><div class="word-meta">${x.part_of_speech?`<span class="word-pos">${esc(x.part_of_speech)}</span>`:''}${x.level?`<span class="word-level">${esc(x.level)}</span>`:''}</div><p class="word-definition">${esc(x.definition)}</p>${examples.length?`<p class="word-label">EXAMPLES</p><ul class="word-examples">${examples.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:''}${syn.length?`<p class="word-label">SYNONYMS</p><div class="word-tags">${syn.map(e=>`<span class="word-tag">${esc(e)}</span>`).join('')}</div>`:''}${ant.length?`<p class="word-label">ANTONYMS</p><div class="word-tags">${ant.map(e=>`<span class="word-tag">${esc(e)}</span>`).join('')}</div>`:''}</article>`; }).join('');
+  }
+  async function load() { try { if (!window.supabaseClient) throw new Error('Supabase client is unavailable'); const {data,error}=await window.supabaseClient.from('words').select('*').eq('is_published',true).order('position').order('word'); if(error) throw error; words=data||[]; renderIndex(); render(); } catch(e) { count.textContent=''; list.innerHTML='<div class="words-error">Words are not available yet. Please run the Supabase migration first.</div>'; console.error(e); } }
+  search?.addEventListener('input', e => { query=e.target.value; render(); }); document.addEventListener('keydown', e => { if(e.key==='/' && document.activeElement!==search){e.preventDefault(); search?.focus();} }); index?.addEventListener('click', e => { const b=e.target.closest('[data-letter]'); if(!b)return; const letter=b.dataset.letter; query=letter; search.value=letter; render(); index.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b)); }); load();
+})();

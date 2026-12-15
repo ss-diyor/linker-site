@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Diyorbek Sultanov's personal English word dictionary."><meta name="theme-color" content="#05061a">
+  <link rel="canonical" href="https://diyorsultanov.uz/words/"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <title>Words — Diyorbek Sultanov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/words/words.css">
+  <script>try { const t=localStorage.getItem('theme'); document.documentElement.dataset.theme=t==='light'?'light':'dark'; } catch(e) {}</script>
+</head>
+<body class="minimal-home words-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="minimal-page">
+    <button class="theme-toggle" type="button" aria-label="Switch theme"><span class="theme-toggle-label">light</span></button>
+    <main id="main" class="minimal-main">
+      <header class="minimal-hero words-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">bosh sahifa</a><span aria-hidden="true">›</span><span aria-current="page">words</span></nav>
+        <p class="words-kicker">PERSONAL DICTIONARY</p><h1>Words</h1><p>Words I’m learning, using and keeping.</p>
+      </header>
+      <section class="words-search" aria-label="Search dictionary">
+        <label for="word-search">Search a word</label><div class="words-search-box"><span aria-hidden="true">⌕</span><input id="word-search" type="search" placeholder="Type a word…" autocomplete="off"><kbd>/</kbd></div>
+      </section>
+      <div class="words-layout"><aside class="words-index" aria-label="Dictionary index"><p>INDEX</p><div id="letter-index"></div></aside><section class="words-results" aria-live="polite"><div class="words-results-head"><span id="words-count">Loading…</span><span id="words-query"></span></div><div id="words-list"><div class="words-loading">Loading words…</div></div></section></div>
+    </main>
+    <footer class="minimal-footer"><span>© 2026/2027 Diyorbek Sultanov</span><a href="/admin.html">admin</a></footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/script.js"></script><script src="/words/words.js?v=words-1"></script>
+</body>
+</html>
