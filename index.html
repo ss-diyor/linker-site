@@ -879,7 +879,6 @@
     $('#toTop').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 
     /* ── command palette ── */
-    $('#kbdHint').textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
     const P = [
       { g: 'sahifalar', t: 'O‘zim haqimda', u: '/about', i: 'user', s: '/about' },
       { g: 'sahifalar', t: 'Hozirda', u: '/now', i: 'clock', s: '/now' },
