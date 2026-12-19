@@ -1,3 +1,7 @@
+# Site files live in public/; the paths below are relative to it.
+[build]
+  publish = "public"
+
 [[redirects]]
   from   = "/chat"
   to     = "/chat.html"

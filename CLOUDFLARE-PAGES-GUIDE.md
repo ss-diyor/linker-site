@@ -2,6 +2,10 @@
 
 Ushbu qo‘llanma `ss-diyor/linker-site` repository’sining hozirgi arxitekturasiga mos yozilgan.
 
+> **Eslatma (2026-12-19):** sayt endi Cloudflare Workers'da (`wrangler.toml`) ishlaydi va barcha
+> sayt fayllari `public/` papkasida turadi: sahifalar uning ildizida, CSS/JS/rasmlar `public/assets/` ostida.
+> Quyida "repository root" deyilgan joylar endi `public/` papkasiga tegishli.
+
 ## 1. Avval arxitekturani tushunib oling
 
 Bu loyiha server-side backendga ega bo‘lgan Node.js ilova emas. Saytning frontend va admin paneli HTML, CSS va JavaScript fayllaridan iborat.
@@ -40,14 +44,14 @@ Bu repository uchun quyidagi sozlamalar yetarli:
 ```text
 Framework preset: None
 Build command: bo‘sh qoldiring
-Build output directory: /
+Build output directory: public
 Root directory: /
 Production branch: main
 ```
 
-Agar Cloudflare `Build output directory` uchun qiymat talab qilsa, repository root’ini bildiruvchi `/` yoki `.` qiymatidan foydalaning.
+Agar Cloudflare `Build output directory` uchun qiymat talab qilsa, `public` qiymatidan foydalaning.
 
-Bu loyihada `package.json` va build bundler yo‘q. HTML fayllar repository root’ida tayyor holatda turibdi. Shuning uchun `npm run build` yoki boshqa build command kerak emas.
+Bu loyihada `package.json` va build bundler yo‘q. HTML fayllar `public/` papkasida tayyor holatda turibdi. Shuning uchun `npm run build` yoki boshqa build command kerak emas.
 
 **Save and Deploy** tugmasini bosing. Cloudflare vaqtinchalik `*.pages.dev` manzil beradi.
 
@@ -75,7 +79,7 @@ Cloudflare Pages uchun repository root’ida `_redirects` nomli fayl yarating:
 /*      /404.html    404
 ```
 
-Muhim: `_redirects` fayli aynan repository root’ida bo‘lishi kerak. U `styles.css` yoki boshqa papkaga qo‘yilmaydi.
+Muhim: `_redirects` fayli aynan `public/` papkasining ildizida bo‘lishi kerak. U `styles.css` yoki boshqa papkaga qo‘yilmaydi.
 
 Keyin o‘zgarishni GitHub’ga yuboring:
 
@@ -234,7 +238,7 @@ assets/
 - [ ] Cloudflare account tayyor.
 - [ ] GitHub repository Pages’ga ulangan.
 - [ ] Build command bo‘sh.
-- [ ] Output directory repository root.
+- [ ] Output directory: `public`.
 - [ ] `_redirects` qo‘shilgan.
 - [ ] `_headers` qo‘shilgan.
 - [ ] `*.pages.dev` URL tekshirilgan.
