@@ -90,10 +90,12 @@
       return;
     }
     inboxEmpty.hidden = true; inboxMessages.hidden = false; inboxForm.hidden = false;
-    const { data, error: queryError } = await client.from('chat_server_messages')
+    // Fetch the newest 300 (not the oldest) so recent messages stay visible for moderation.
+    const { data: newestFirst, error: queryError } = await client.from('chat_server_messages')
       .select('id,visitor_id,sender_type,body,created_at').eq('server_id', activeServerId)
-      .order('created_at', { ascending: true }).limit(300);
+      .order('created_at', { ascending: false }).limit(300);
     if (queryError) throw queryError;
+    const data = (newestFirst || []).reverse();
     inboxMessages.replaceChildren();
     if (!data?.length) {
       const blank = document.createElement('p'); blank.className = 'community-inbox-blank';

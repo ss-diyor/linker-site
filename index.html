@@ -694,7 +694,7 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/assets/vendor/supabase.js"></script>
   <script src="/supabase-config.js"></script>
   <script src="/updates.js?v=enhanced-home-1"></script>
   <script src="/timeline.js?v=enhanced-home-2"></script>
@@ -879,7 +879,6 @@
     $('#toTop').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 
     /* ── command palette ── */
-    $('#kbdHint').textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
     const P = [
       { g: 'sahifalar', t: 'O‘zim haqimda', u: '/about', i: 'user', s: '/about' },
       { g: 'sahifalar', t: 'Hozirda', u: '/now', i: 'clock', s: '/now' },

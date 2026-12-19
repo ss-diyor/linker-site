@@ -57,10 +57,14 @@ on conflict (id) do update set
   file_size_limit = excluded.file_size_limit,
   allowed_mime_types = excluded.allowed_mime_types;
 
+-- The bucket is public, so covers load from their public URLs without a SELECT policy.
+-- SELECT stays admin-only so visitors cannot list every object (including draft covers);
+-- admins need it for storage remove() during cover cleanup.
 drop policy if exists "Public can read playlist covers" on storage.objects;
-create policy "Public can read playlist covers"
-  on storage.objects for select to public
-  using (bucket_id = 'playlist-covers');
+drop policy if exists "Admins can read playlist covers" on storage.objects;
+create policy "Admins can read playlist covers"
+  on storage.objects for select to authenticated
+  using (bucket_id = 'playlist-covers' and public.is_admin());
 
 drop policy if exists "Admins can upload playlist covers" on storage.objects;
 create policy "Admins can upload playlist covers"

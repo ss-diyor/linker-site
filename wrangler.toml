@@ -4,3 +4,8 @@ compatibility_date = "2026-10-25"
 [assets]
 directory = "."
 not_found_handling = "404-page"
+
+# Workers Builds runs `npx wrangler preview` for non-production branches (pull
+# requests), and that command requires this block. It is empty because previews
+# need no settings of their own; assets stay at the top level.
+[previews]

@@ -25,8 +25,12 @@ create index if not exists chat_messages_conversation_idx on public.chat_message
 alter table public.chat_conversations enable row level security;
 alter table public.chat_messages enable row level security;
 revoke all on table public.chat_conversations, public.chat_messages from anon, authenticated;
-grant select, insert, update, delete on table public.chat_conversations to authenticated;
-grant select, insert, delete on table public.chat_messages to authenticated;
+-- INSERT is granted per column so clients cannot set created_at, updated_at or
+-- is_read themselves (the rate limits below count rows by created_at).
+grant select, update, delete on table public.chat_conversations to authenticated;
+grant insert (visitor_id) on table public.chat_conversations to authenticated;
+grant select, delete on table public.chat_messages to authenticated;
+grant insert (conversation_id, sender_type, body) on table public.chat_messages to authenticated;
 grant update (is_read) on table public.chat_messages to authenticated;
 
 -- SECURITY DEFINER helpers use transaction-scoped locks so concurrent requests

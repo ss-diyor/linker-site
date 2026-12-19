@@ -34,7 +34,9 @@ alter table public.chat_server_messages enable row level security;
 revoke all on public.chat_servers, public.chat_server_messages from anon, authenticated;
 grant select on public.chat_servers to anon, authenticated;
 grant insert, update, delete on public.chat_servers to authenticated;
-grant select, insert, delete on public.chat_server_messages to authenticated;
+-- INSERT is granted per column so clients cannot backdate created_at to dodge the rate limit.
+grant select, delete on public.chat_server_messages to authenticated;
+grant insert (server_id, visitor_id, sender_type, body) on public.chat_server_messages to authenticated;
 
 drop policy if exists "Published chat servers are public" on public.chat_servers;
 create policy "Published chat servers are public" on public.chat_servers for select to anon, authenticated
