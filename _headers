@@ -1,0 +1,21 @@
+# Security headers for Cloudflare static assets (netlify.toml headers do not apply here).
+# When several rules match, Cloudflare joins Content-Security-Policy values with a comma,
+# which browsers enforce as separate policies; /admin therefore gets both.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+
+# The admin panel gets a strict script policy: no inline scripts, only this site's own files
+# (supabase-js is vendored in /assets/vendor) and Cloudflare Turnstile.
+/admin
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self'; connect-src 'self' https://xosatlnnhdtmioklbysi.supabase.co wss://xosatlnnhdtmioklbysi.supabase.co https://commons.wikimedia.org; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+  Cache-Control: no-store
+
+/admin.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self'; connect-src 'self' https://xosatlnnhdtmioklbysi.supabase.co wss://xosatlnnhdtmioklbysi.supabase.co https://commons.wikimedia.org; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+  Cache-Control: no-store
