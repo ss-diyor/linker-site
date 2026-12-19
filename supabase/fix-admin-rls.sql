@@ -7,11 +7,13 @@ language sql
 security definer
 set search_path = public
 as $$
-  select exists (
-    select 1
-    from public.admin_users
-    where user_id = (select auth.uid())
-  );
+  -- Anonymous (chat visitor) sessions are never admins.
+  select coalesce(((select auth.jwt()) ->> 'is_anonymous')::boolean, false) = false
+    and exists (
+      select 1
+      from public.admin_users
+      where user_id = (select auth.uid())
+    );
 $$;
 
 revoke all on function public.is_admin() from public;
