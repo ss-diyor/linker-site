@@ -144,8 +144,8 @@ button { font: inherit; }
 .social-image {
   display: inline-block;
   background-color: currentColor;
-  -webkit-mask: url('/assets/mutolaa.png') center / contain no-repeat;
-  mask: url('/assets/mutolaa.png') center / contain no-repeat;
+  -webkit-mask: url('/assets/img/mutolaa.png') center / contain no-repeat;
+  mask: url('/assets/img/mutolaa.png') center / contain no-repeat;
 }
 .page-icon {
   width: 1.05em;
@@ -161,8 +161,8 @@ button { font: inherit; }
 .tools-icon {
   display: inline-block;
   background-color: currentColor;
-  -webkit-mask: url('/assets/tools-icon.png') center / contain no-repeat;
-  mask: url('/assets/tools-icon.png') center / contain no-repeat;
+  -webkit-mask: url('/assets/img/tools-icon.png') center / contain no-repeat;
+  mask: url('/assets/img/tools-icon.png') center / contain no-repeat;
 }
 .minimal-links a,
 .minimal-page-button { justify-content: flex-start; }
