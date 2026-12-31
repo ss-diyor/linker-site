@@ -348,8 +348,8 @@
     .card-ic svg { width: 18px; height: 18px; }
     .card:hover .card-ic { transform: rotate(-8deg) scale(1.06); }
     .num { font-family: var(--mono); font-size: .68rem; color: var(--dim); }
-    .card h3 { margin-top: auto; padding-top: 2rem; font-size: 1.3rem; font-weight: 500; letter-spacing: -.03em; }
-    .card-foot { margin-top: .5rem; display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+    .card h3 { margin-top: 0; padding-top: 0; font-size: 1.3rem; font-weight: 500; letter-spacing: -.03em; }
+    .card-foot { margin-top: .5rem; display: flex; align-items: center; justify-content: flex-start; font-family: var(--mono); font-size: .72rem; color: var(--muted); }
     .go-ic {
       width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-2); color: var(--soft);
       transition: transform .4s var(--ease), background .3s, color .3s;
@@ -606,29 +606,24 @@
       </div>
       <nav class="pages" aria-label="Asosiy sahifalar">
         <a class="card reveal" href="/about" aria-label="O‘zim haqimda sahifasiga o‘tish">
-          <div class="card-top"><span class="num">01</span></div>
           <h3>O‘zim haqimda</h3>
-          <div class="card-foot"><span>/about</span><span class="go-ic"><svg><use href="#i-arrow"/></svg></span></div>
+          <div class="card-foot"><span>/about</span></div>
         </a>
         <a class="card reveal" style="--d:.06s" href="/now" aria-label="Hozir sahifasiga o‘tish">
-          <div class="card-top"><span class="num">02</span></div>
           <h3>Hozirda</h3>
-          <div class="card-foot"><span>/now</span><span class="go-ic"><svg><use href="#i-arrow"/></svg></span></div>
+          <div class="card-foot"><span>/now</span></div>
         </a>
         <a class="card reveal" style="--d:.12s" href="/tools" aria-label="Vositalar sahifasiga o‘tish">
-          <div class="card-top"><span class="num">03</span></div>
           <h3>Vositalar</h3>
-          <div class="card-foot"><span>/tools</span><span class="go-ic"><svg><use href="#i-arrow"/></svg></span></div>
+          <div class="card-foot"><span>/tools</span></div>
         </a>
         <a class="card reveal" style="--d:.18s" href="/words/" aria-label="Words sahifasiga o‘tish">
-          <div class="card-top"><span class="num">04</span></div>
           <h3>Words</h3>
-          <div class="card-foot"><span>/words</span><span class="go-ic"><svg><use href="#i-arrow"/></svg></span></div>
+          <div class="card-foot"><span>/words</span></div>
         </a>
         <a class="card reveal" style="--d:.18s" href="/playlist" aria-label="Playlist sahifasiga o‘tish">
-          <div class="card-top"><span class="num">04</span></div>
           <h3>Playlist</h3>
-          <div class="card-foot"><span>/playlist</span><span class="go-ic"><svg><use href="#i-arrow"/></svg></span></div>
+          <div class="card-foot"><span>/playlist</span></div>
         </a>
       </nav>
     </section>
