@@ -1,29 +1,62 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sahifa topilmadi — Diyorbek Sultanov."><meta name="theme-color" content="#05061a"><meta name="author" content="Diyorbek Sultanov">
-  <title>404 — Diyorbek Sultanov</title>
-    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/styles.css">
-  <script>
-    (() => {
-      const savedTheme = localStorage.getItem('theme');
-      document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
-    })();
-  </script>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — Diyorbek Sultanov</title>
+<meta name="description" content="Sahifa topilmadi — Diyorbek Sultanov.">
+<meta name="author" content="Diyorbek Sultanov">
+<meta name="theme-color" content="#f6f7fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13153b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<script>try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wdth,wght@0,75..125,300..900;1,75..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/sahifa.css?v=1">
 </head>
-<body class="minimal-home minimal-404-page">
-  <div class="page-loader" role="status" aria-label="Sahifa yuklanmoqda"><span class="loading-spinner" aria-hidden="true"></span></div>
-  <a class="skip-link" href="#main">Asosiy kontentga o‘tish</a>
-  <div class="minimal-page">
-    <button class="theme-toggle" type="button" aria-label="Light themega o'tish" aria-pressed="false"><span class="theme-toggle-label">light</span></button>
-    <main id="main" class="minimal-main">
-      <header class="minimal-hero reveal visible"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">bosh sahifa</a><span aria-hidden="true">›</span><span aria-current="page">404</span></nav><h1>404</h1><p>bu sahifa mavjud emas</p></header>
-      <p class="not-found-copy reveal visible">Siz izlayotgan sahifa ko‘chirilgan, o‘chirilgan yoki hech qachon mavjud bo‘lmagan.</p>
-    </main>
-    <footer class="minimal-footer"><span>© 2027 Diyorbek Sultanov</span></footer>
+<body id="top" class="minimal-404-page">
+<a class="skip" href="#main">Asosiy kontentga o‘tish</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m21 21-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="home" href="/">Diyorbek Sultanov</a>
+  <nav class="links" aria-label="Asosiy menyu">
+    <a href="/about">O‘zim haqimda</a>
+    <a href="/now">Hozirda</a>
+    <a href="/tools">Vositalar</a>
+    <a href="/words/">Words</a>
+    <a href="/playlist">Playlist</a>
+  </nav>
+  <div class="acts">
+    <button class="act" type="button" id="openSearch" aria-haspopup="dialog">
+      <svg aria-hidden="true"><use href="#i-search"/></svg><span class="wide">Qidirish</span><span class="only-s">Menyu</span>
+    </button>
+    <button class="act icon" type="button" id="themeBtn">
+      <svg class="i-sun" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i-moon" aria-hidden="true"><use href="#i-sun"/></svg>
+      <span class="vh i-sun">Qorong‘i ko‘rinishga o‘tish</span><span class="vh i-moon">Yorug‘ ko‘rinishga o‘tish</span>
+    </button>
   </div>
-  <script src="/assets/js/script.js"></script>
+</header>
+
+<main id="main">
+<div class="bosh">
+  <div class="bosh-matn"><h1>404</h1><div><p class="gloss"><i>son</i> Bu sahifa mavjud emas. U ko‘chirilgan, o‘chirilgan yoki hech qachon bo‘lmagan.</p>
+    <div class="tool-actions"><a class="act tool-primary" href="/">Bosh sahifaga o‘tish</a></div></div></div>
+  <div class="bezak"><canvas aria-hidden="true"></canvas><button class="tushgan" type="button" aria-label="Tushgan koshinni joyiga qo‘yish"><canvas></canvas></button></div>
+</div>
+</main>
+
+<footer class="end">
+  <a class="keyingi" href="/"><span>Yo‘lni shu yerdan davom ettiring</span><b class="big">Bosh sahifa</b></a>
+  <div class="fine"><span>© 2027 Diyorbek Sultanov</span><a href="#top">Yuqoriga</a></div>
+  <canvas id="chet" aria-hidden="true"></canvas>
+</footer>
+
+<script src="/assets/js/sahifa.js?v=1"></script>
 </body>
 </html>
