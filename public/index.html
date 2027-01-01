@@ -114,7 +114,7 @@ h1 span { display: block; }
 .senses a.on::before { color: var(--siyoh); }
 @media (prefers-reduced-motion: no-preference) { .senses a::after { transition: transform .5s var(--ease); } }
 
-.cloth { position: relative; min-height: 15rem; background: #1f2a8c; }
+.cloth { position: relative; min-height: 15rem; background: #14121b; }
 .cloth button { position: absolute; inset: 0; width: 100%; padding: 0; }
 .cloth button:focus-visible { outline-offset: -6px; outline-color: #fff; border-radius: 0; }
 .cloth canvas { display: block; width: 100%; height: 100%; }
@@ -181,11 +181,12 @@ h1 span { display: block; }
 .path p { color: var(--kul); max-width: 36rem; }
 
 /* ── Yakun ────────────────────────────────── */
-.end { padding: clamp(5rem, 11vw, 9rem) var(--page) 2rem; }
+.end { padding: clamp(5rem, 11vw, 9rem) var(--page) 0; }
 .end .big { font-size: clamp(1rem, 4.6vw, 4.4rem); display: block; width: fit-content; margin-block: 1.1rem 1.6rem; line-height: 1.15; font-stretch: 100%; text-decoration: underline var(--chok) .06em; text-underline-offset: .16em; transition: text-decoration-color .2s; }
 .end .big:hover { text-decoration-color: var(--anor); }
-.fine { margin-top: clamp(3.5rem, 8vw, 6rem); padding-top: 1.25rem; border-top: 1px solid var(--chok); display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--kul); font-size: .95rem; }
+.fine { margin-top: clamp(2.5rem, 5vw, 4rem); padding-block: .75rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--kul); font-size: .95rem; }
 .fine a { padding-block: .6rem; }
+#chet { display: block; width: calc(100% + 2 * var(--page)); margin-inline: calc(-1 * var(--page)); }
 
 /* ── Qidiruv oynasi ───────────────────────── */
 dialog {
@@ -251,7 +252,7 @@ dialog::backdrop { background: rgb(12 13 40 / .55); overflow: hidden; overscroll
 <script defer src="/assets/vendor/supabase.js"></script>
 <script defer src="/assets/js/supabase-config.js"></script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Asosiy kontentga o‘tish</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -268,7 +269,7 @@ dialog::backdrop { background: rgb(12 13 40 / .55); overflow: hidden; overscroll
 <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .09.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42Z"/></symbol>
 </svg>
 
-<header class="top" id="top">
+<header class="top">
   <a class="home" href="#top">Diyorbek Sultanov</a>
   <nav class="links" aria-label="Asosiy menyu">
     <a href="/about">O‘zim haqimda</a>
@@ -333,9 +334,10 @@ dialog::backdrop { background: rgb(12 13 40 / .55); overflow: hidden; overscroll
 
 <footer class="end">
   <h2>Yozib turing</h2>
-  <a class="big" id="mail" href="mailto:diyorbeksultanov.ss@gmail.com">diyorbeksultanov.ss@gmail.com</a>
+  <a class="big" id="mail" href="mailto:diyorbeksultanov.cspu@gmail.com">diyorbeksultanov.cspu@gmail.com</a>
   <button class="act" type="button" id="copy">Emailni nusxalash</button>
-  <div class="fine"><span>© 2026/2027 Diyorbek Sultanov</span><a href="#top">Yuqoriga</a></div>
+  <div class="fine"><span>© 2027 Diyorbek Sultanov</span><a href="#top">Yuqoriga</a></div>
+  <canvas id="chet" aria-hidden="true"></canvas>
 </footer>
 
 <dialog id="dlg" aria-label="Sayt bo‘ylab qidiruv" closedby="any">
@@ -427,6 +429,73 @@ function showCountdown(row) {
   }
   $('#cdText').textContent = row?.message || row?.badge || '';
   cdTimer = setInterval(tick, 1000); tick();
+}
+
+/* ═════════ Qora koshin naqshi ═════════
+   Sayt boshidagi birinchi mato va footerdagi popukli chet uchun umumiy. Takror 560 × 560 birlik: markazda 12 bargli turunj,
+   burchaklarda 8 bargli kichigi, orasida qo‘sh oq chiziqli girih va beshburchak ichidagi gullar. */
+const Q = { qora: '#14121b', sut: '#f5f2ea', sariq: '#f3bd62', kok: '#1f74e0', osmon: '#8cc0f7', yashil: '#0c6a2c', barg: '#1c9a48' };
+function qoraKoshin(px) {
+  const c = document.createElement('canvas'); c.width = c.height = px;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  const d = (p, fill, line, w) => { p = new Path2D(p); if (fill) { g.fillStyle = Q[fill]; g.fill(p); } if (line) { g.strokeStyle = Q[line]; g.lineWidth = w; g.stroke(p); } };
+  const at = (x, y, fn, deg = 0, sx = 1, sy = sx) => { g.save(); g.translate(x, y); g.rotate(deg * Math.PI / 180); g.scale(sx, sy); fn(); g.restore(); };
+  const spin = (n, fn, a0 = 0) => { for (let i = 0; i < n; i++) at(0, 0, fn, a0 + i * 360 / n); };
+  const juft = fn => { fn(); at(0, 0, fn, 0, -1, 1); };
+  const dona = (r, x = 0, y = 0) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+
+  // barg qismlari: uchi yuqoriga, koordinata boshi turunj markazida
+  const hoshiya = () => d('M0 -148C-3 -137 -12 -128 -19 -118C-28 -106 -29 -92 -23 -80C-18 -71 -8 -67 -4 -58L4 -58C8 -67 18 -71 23 -80C29 -92 28 -106 19 -118C12 -128 3 -137 0 -148Z', 'sariq');
+  const ichi = () => d('M0 -138C-3 -127 -11 -120 -16 -112C-22.5 -102 -22.5 -92 -17.5 -83C-13 -76 -5 -73 0 -68C5 -73 13 -76 17.5 -83C22.5 -92 22.5 -102 16 -112C11 -120 3 -127 0 -138Z', 'yashil');
+  const uchi = () => { juft(() => { d('M0 -141C4 -138 9 -138 11.5 -141', null, 'sariq', 3.4); d(dona(4.6, 8.6, -145.5), 'sariq'); d(dona(1.3, 8.6, -146), 'qora'); }); d('M0 -169C-6.5 -159 -7.5 -152 -3 -143L3 -143C7.5 -152 6.5 -159 0 -169Z', 'sariq'); };
+  const gulcha = () => { d('M0 -16L3.6 -9.6L9.4 -12.4L8 -5.4L13 -2.4L7.6 2.6C8 9 3.4 11.4 0 14C-3.4 11.4 -8 9 -7.6 2.6L-13 -2.4L-8 -5.4L-9.4 -12.4L-3.6 -9.6Z', 'sut'); d('M0 -7C-3.6 0 -3.4 3.4 0 5.6C3.4 3.4 3.6 0 0 -7Z', 'qora'); };
+  const yaproq = () => juft(() => d('M15.5 -158C25 -151 28 -141 25.4 -133C29.4 -132 32 -128.6 32 -123.4C26 -129.6 19 -128 13.6 -125.4C18.6 -134 19.6 -147 15.5 -158Z', 'kok', 'osmon', .9));
+  const markaz = () => { spin(8, () => d(dona(9.6, 0, -21.5), 'sut')); d(dona(23), 'sut'); spin(4, () => d(dona(4.4, 0, -5.4), 'qora')); };
+
+  const turunj = () => {
+    spin(12, yaproq); spin(12, () => d('M-9.6 -75L0 -52L9.6 -75', null, 'kok', 4.6), 15);
+    spin(12, hoshiya); spin(12, () => d('M0 -140C-9.5 -129 -10.5 -118 -6 -104L6 -104C10.5 -118 9.5 -129 0 -140Z', 'sariq'), 15);
+    spin(12, () => d('M0 -128C-3.6 -121 -3.4 -117 0 -112C3.4 -117 3.6 -121 0 -128Z', 'qora'), 15);
+    spin(12, ichi); spin(12, uchi); spin(12, () => at(0, -99, gulcha));
+    spin(12, () => d('M0 -40C-6.5 -45 -9.6 -51 -7 -57C-5 -61 -2.6 -61 0 -67C2.6 -61 5 -61 7 -57C9.6 -51 6.5 -45 0 -40Z', 'sariq'));
+    markaz();
+  };
+  const kichik = () => {                                       // sakkiz bargli
+    const qis = fn => at(0, -17, fn, 0, .8, .5);
+    spin(8, () => at(0, -4, yaproq, 0, .72, .62), 22.5); spin(8, () => qis(hoshiya), 22.5); spin(8, () => qis(ichi), 22.5);
+    spin(8, () => at(0, 0, () => at(0, 42, uchi, 0, 1, 1), 0, .82), 22.5); spin(8, () => d('M0 -78C-7 -71 -7 -64 -4 -55L4 -55C7 -64 7 -71 0 -78Z', 'sariq'));
+    spin(8, () => at(0, -66, gulcha, 0, .8), 22.5); spin(8, () => d('M0 -25C-5 -29 -6 -34 -4 -40L4 -40C6 -34 5 -29 0 -25Z', 'sariq'), 22.5);
+    at(0, 0, markaz, 0, .62);
+  };
+  const uchbarg = () => { d('M0 -43C-3.6 -39.6 -5 -37 -4.6 -34.6C-9.6 -36 -11.6 -31.6 -9.6 -26C-6 -26.4 -3 -25.4 0 -23C3 -25.4 6 -26.4 9.6 -26C11.6 -31.6 9.6 -36 4.6 -34.6C5 -37 3.6 -39.6 0 -43Z', 'sariq'); d(dona(2.5, 0, -30.4), 'qora'); };
+  const besh = () => {                                         // beshburchak ichidagi gul
+    spin(5, () => d(dona(11.4, 0, -17.5), 'kok'), 36); spin(5, () => d('M-13 -25C-8 -23 -4 -24 0 -27C4 -24 8 -23 13 -25C10 -18 5 -14 0 -10C-5 -14 -10 -18 -13 -25Z', 'kok', 'osmon', .9));
+    spin(5, () => d(dona(8.8, 0, -20.8), 'qora'), 36); spin(5, uchbarg);
+    spin(5, () => d(dona(4.6, 0, -6.4), 'sut')); d(dona(5), 'sut'); d(dona(2.7), 'qora');
+  };
+  const juftbarg = () => {                                     // uch va to‘rtburchaklardagi ko‘k novda
+    d('M-28 -3C-20 1 -14 -2 -11 -9C-7 -8.6 -4.4 -6 -4 -1L4 -1C4.4 -6 7 -8.6 11 -9C14 -2 20 1 28 -3C23 7 14 9.6 7.6 5.6C4.6 7 2 9.6 0 13.6C-2 9.6 -4.6 7 -7.6 5.6C-14 9.6 -23 7 -28 -3Z', 'kok', 'osmon', .9);
+    juft(() => d(dona(3.1, 9, .4), 'qora')); at(0, 18.6, uchbarg);
+  };
+  const chorak = [
+    'M0 -184L37 -153L88 -158L165 -165L234 -174L280 -182L340 -172', 'M184 0L153 -37L158 -88L165 -165L174 -234L182 -280L172 -340',
+    'M0 -184L63 -232L124 -280L174 -326', 'M184 0L232 -63L280 -124L326 -174', 'M63 -328L124 -280L174 -234L205 -205L234 -174L280 -124L328 -63',
+    'M64 -328L47 -280L64 -232L88 -158L108 -108L158 -88L232 -64L280 -47L328 -64',
+  ].join('');
+
+  const u = px / 560; g.setTransform(u, 0, 0, u, px / 2, px / 2); g.lineJoin = 'miter';
+  g.fillStyle = Q.qora; g.fillRect(-280, -280, 560, 560);
+  const choraklar = fn => { for (const a of [1, -1]) for (const b of [1, -1]) at(0, 0, fn, 0, a, b); };
+  choraklar(() => d(chorak, null, 'sut', 16.5)); choraklar(() => d(chorak, null, 'qora', 6.4));
+  choraklar(() => {
+    at(123, -212, besh, -4); at(212, -123, besh, 94);
+    at(46, -186, juftbarg, 24); at(186, -46, juftbarg, 66); at(129, -129, juftbarg, 45, .92); at(196, -196, juftbarg, 225, .86);
+    at(76, -280, juftbarg, 90, .95); at(280, -76, juftbarg, 0, .95); at(163, -280, juftbarg, 270, .7); at(280, -163, juftbarg, 180, .7);
+  });
+  for (const a of [0, 90, 180, 270]) at(0, 0, () => { at(0, -247, besh, 180); }, a);
+  for (const a of [-280, 280]) for (const b of [-280, 280]) at(a, b, kichik);
+  turunj();
+  return c;
 }
 
 /* ═════════ Atlas mato ═════════
@@ -552,9 +621,7 @@ function showCountdown(row) {
   // Yirik naqshlar. x: 0 (o‘q) … 1 (chet), y: -1 … 1. Natija: rang raqami.
   const band = (v, stops) => { for (const [lim, c] of stops) if (v < lim) return c; return 0; };
   const MOTIFS = [
-    { ways: ['nil', 'zafar', 'anor', 'paxta', 'osmon'], h: 1.5, f(x, y) {            // ichma-ich romb
-        const d = x + Math.abs(y);
-        return d < 1 ? band(d, [[.16, 1], [.34, 2], [.46, 3], [.66, 4], [.78, 1], [1, 0]]) : band(2 - d, [[.2, 3], [.42, 2], [.56, 1], [1, 0]]); } },
+    { plitka: qoraKoshin, h: 1, en: 380 },
     ANOR, GIRIH, LOLA, YULDUZ,
     { ways: ['osmon', 'siyoh', 'paxta', 'anor', 'zafar'], h: 1.25, f(x, y) {         // yuzma-yuz oylar
         const o = Math.hypot(x - .5, y), i = Math.hypot(x - .3, y);
@@ -563,7 +630,7 @@ function showCountdown(row) {
         return d > .98 && d < 1.12 ? 2 : d >= 1.12 && d < 1.26 ? 3 : 0; } },
   ];
 
-  const IP = ['light-dark(#1f2a8c, #4fa3e8)', 'light-dark(#a3152b, #ff8095)', 'light-dark(#0c7f92, #3cc3d1)', 'light-dark(#14776c, #45bfae)', 'light-dark(#b97a00, #f0b243)', 'light-dark(#2f7fc2, #4fa3e8)'];
+  const IP = ['light-dark(#0c6a2c, #4cc47e)', 'light-dark(#a3152b, #ff8095)', 'light-dark(#0c7f92, #3cc3d1)', 'light-dark(#14776c, #45bfae)', 'light-dark(#b97a00, #f0b243)', 'light-dark(#2f7fc2, #4fa3e8)'];
 
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -574,7 +641,7 @@ function showCountdown(row) {
   function bake(m) {
     const c = document.createElement('canvas'); c.width = N * 2; c.height = R * 2;
     const g = c.getContext('2d'), im = g.createImageData(N * 2, R * 2);
-    (m && m.gul ? mayda : yirik)(im.data, m);
+    (m && (m.gul || m.plitka) ? mayda : yirik)(im.data, m);
     g.putImageData(im, 0, 0);
     return c;
   }
@@ -593,12 +660,12 @@ function showCountdown(row) {
     }
   }
   function mayda(out, m) {
-    const rep = W / Math.max(1, Math.round(W / (W < 520 ? 230 : 300))), tall = rep * m.h;
-    const t = document.createElement('canvas'), w = t.width = Math.round(rep * 1.5), h = t.height = Math.round(tall * 1.5);
+    const rep = W / Math.max(1, Math.round(W / (m.en || (W < 520 ? 230 : 300)))), tall = rep * m.h;
+    const w = Math.round(rep * 1.5), h = Math.round(tall * 1.5), t = m.plitka ? m.plitka(w) : document.createElement('canvas');
+    if (!m.plitka) { t.width = w; t.height = h; }
     const g = t.getContext('2d', { willReadFrequently: true }), k = qalam(g), u = w / 100;
-    g.fillStyle = C[m.zamin]; g.fillRect(0, 0, w, h);
-    g.setTransform(u, 0, 0, u, w / 2, h / 2); g.lineJoin = 'round';
-    for (const [x, y] of m.at) for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) k.at(x + a * 100, y + b * 100 * m.h, () => m.gul(k));
+    if (m.gul) { g.fillStyle = C[m.zamin]; g.fillRect(0, 0, w, h); g.setTransform(u, 0, 0, u, w / 2, h / 2); g.lineJoin = 'round'; }
+    for (const [x, y] of m.at || []) for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) k.at(x + a * 100, y + b * 100 * m.h, () => m.gul(k));
     const src = g.getImageData(0, 0, w, h).data;
     for (let i = 0; i < N * 2; i++) {
       const th = threads[i >> 1], f = i % 2 ? th.b : th.a, x = Math.min(w - 1, Math.floor((i * T / 2 % rep) / rep * w));
@@ -715,6 +782,73 @@ function syncMeta() {
 }
 syncMeta();
 $('#themeBtn').addEventListener('click', () => setTheme((root.dataset.theme || (sysDark.matches ? 'dark' : 'light')) === 'dark' ? 'light' : 'dark'));
+
+/* ═════════ Footer: matoning popukli cheti ═════════
+   Sahifa boshidagi mato shu yerda tugaydi. Footer yaqinlashganda to‘qiladi, popuklar sichqonchadan silkinadi. */
+(function chet() {
+  const cv = $('#chet'), ctx = cv.getContext('2d'), box = cv.parentElement, F = 78, B = 21;      // F: popuk bo‘yi, B: popuklar orasi
+  let W = 0, H = 0, rep, yaqin = false, mato, popuk = [], raf = 0, px = null;
+  const tasodif = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+
+  function toqi() {                                            // har 1,5 px alohida ip
+    const r = tasodif(23), p = Math.round(rep * 2), src = qoraKoshin(p).getContext('2d').getImageData(0, 0, p, p).data, n = Math.ceil(W / 1.5);
+    mato = document.createElement('canvas'); mato.width = n; mato.height = H;
+    const g = mato.getContext('2d'), im = g.createImageData(n, H), out = im.data; let dasta = 0, tus = 0;
+    for (let i = 0; i < n; i++) {
+      if (i % 10 === 0) dasta = (r() - .5) * 1.8;
+      if (i % 2 === 0) tus = (r() - .5) * 15;
+      const off = dasta + (r() - .5) * 2.2 + (rep - H) / 2, x = Math.floor((((i * 1.5 - W / 2) / rep + .5) % 1 + 1) % 1 * p);
+      for (let y = 0; y < H; y++) {
+        const v = (y + off) / rep, q = (Math.min(p - 1, Math.floor((v - Math.floor(v)) * p)) * p + x) * 4, k = (y * n + i) * 4, s = tus + (y % 2 ? -5 : 0);
+        out[k] = src[q] + s; out[k + 1] = src[q + 1] + s; out[k + 2] = src[q + 2] + s; out[k + 3] = 255;
+      }
+    }
+    g.putImageData(im, 0, 0);
+    for (const [y, h, c] of [[0, 4, 'sariq'], [4, 3, 'qora'], [7, 2, 'sut'], [H - 9, 2, 'sut'], [H - 7, 3, 'qora'], [H - 4, 4, 'sariq']]) { g.fillStyle = Q[c]; g.fillRect(0, y, n, h); }
+  }
+  function osil() {                                            // popuk iplari fonda yo‘qolmasligi uchun rangi mavzuga qarab tanlanadi
+    const r = tasodif(5), tun = (root.dataset.theme || (sysDark.matches ? 'dark' : 'light')) === 'dark';
+    const ip = tun ? ['kok', 'sut', 'yashil', 'kok', 'sariq', 'barg', 'osmon'] : ['qora', 'kok', 'yashil', 'qora', 'sariq', 'kok', 'yashil'];
+    popuk = Array.from({ length: Math.ceil(W / B) + 1 }, (_, i) => ({ x: i * B + B / 2, l: F - 18 + r() * 10, v: 0, a: 0, ip: Array.from({ length: 7 }, (_, j) => ({ c: Q[ip[(j + i) % 7]], d: (r() - .5) * 5, e: (r() - .5) * 9 })) }));
+  }
+  function chiz() {
+    ctx.clearRect(0, 0, W, H + F); ctx.imageSmoothingEnabled = false; ctx.drawImage(mato, 0, 0, mato.width * 1.5, H); ctx.lineCap = 'round';
+    for (const t of popuk) {
+      const kx = t.x + t.a * 9, ky = H + 17, ex = t.x + t.a * 40;
+      t.ip.forEach((p, j) => {
+        const k = j - 3, sx = t.x + k * 3;
+        ctx.strokeStyle = p.c; ctx.lineWidth = 1.9; ctx.beginPath(); ctx.moveTo(sx, H); ctx.quadraticCurveTo(sx, H + 9, kx + k * .7, ky);
+        ctx.quadraticCurveTo(kx + k * 1.9 + t.a * 6, ky + 14, ex + k * 1.9 + p.d, H + t.l + p.e - Math.abs(t.a) * 9); ctx.stroke();
+      });
+      ctx.strokeStyle = Q.sariq; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.moveTo(kx - 3.4, ky); ctx.lineTo(kx + 3.4, ky); ctx.stroke();
+    }
+  }
+  function silkin() {
+    let kuch = 0;
+    for (const t of popuk) { t.v = (t.v - t.a * .05) * .93; t.a += t.v; kuch += Math.abs(t.a) + Math.abs(t.v); }
+    if (kuch <= .15) for (const t of popuk) t.a = t.v = 0;
+    chiz(); raf = kuch > .15 ? requestAnimationFrame(silkin) : 0;
+  }
+  function yangila() { if (!yaqin || !W) return; cancelAnimationFrame(raf); raf = 0; if (!mato) toqi(); osil(); chiz(); }
+  function olcham() {
+    const w = box.clientWidth, d = Math.min(2, devicePixelRatio || 1);
+    if (!w || w === W) return;
+    W = w; rep = W < 560 ? W * .8 : W / Math.max(1, Math.round(W / 360)); H = Math.round(rep * (W < 560 ? .96 : .86)); mato = null;
+    cv.width = W * d; cv.height = (H + F) * d; cv.style.height = H + F + 'px'; ctx.setTransform(d, 0, 0, d, 0, 0);
+    yangila();
+  }
+  cv.addEventListener('pointermove', e => {
+    if (calm.matches || !mato) return;
+    const x = e.clientX - cv.getBoundingClientRect().left, d = px === null ? 0 : Math.max(-30, Math.min(30, x - px)); px = x;
+    for (const t of popuk) t.v = Math.max(-.16, Math.min(.16, t.v + d * .006 * Math.exp(-(((t.x - x) / 60) ** 2))));
+    raf ||= requestAnimationFrame(silkin);
+  });
+  cv.addEventListener('pointerleave', () => { px = null; });
+  new ResizeObserver(olcham).observe(box);
+  new IntersectionObserver((e, io) => { if (e.some(x => x.isIntersecting)) { io.disconnect(); yaqin = true; yangila(); } }, { rootMargin: '900px' }).observe(cv);
+  new MutationObserver(yangila).observe(root, { attributeFilter: ['data-theme'] });
+  sysDark.addEventListener('change', yangila);
+})();
 
 /* ═════════ Emailni nusxalash ═════════ */
 let toastT;
