@@ -155,14 +155,26 @@ h1 span { display: block; }
 
 .path { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 2rem 3rem; }
 .path h2 { position: sticky; top: 6rem; align-self: start; }
-.path li { position: relative; display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .3rem 1.5rem; padding: 0 0 2.5rem 2rem; }
-/* uchta ip butun yo‘l bo‘ylab o‘tadi */
-.path li::before {
-  content: ""; position: absolute; left: 0; top: .5rem; bottom: -.75rem; width: 9px;
-  background: linear-gradient(90deg, #c4123f 0 3px, #f2ae00 3px 6px, #0a7d5c 6px);
+.path li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .3rem 1.5rem; padding: 0 0 3.4rem 4.75rem; }
+.path li:last-child { padding-bottom: 1rem; }
+/* koshin ustun: har bir voqea bitta yulduz, chizmani pathRail() o‘lchab chizadi */
+.tl { position: relative; }
+.rail { --koshin: light-dark(#0f7285, #1888a0); --hoshiya: light-dark(#9c1f33, #ef7288); --sir: #fffaf0; position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; fill: none; }
+.rail .h { stroke: var(--hoshiya); stroke-width: 1.5; }
+.rail .k { fill: var(--koshin); }
+.rail .o { fill: var(--sir); }
+.rail .l { stroke: var(--sir); stroke-width: .95; }
+.rail .now .k { fill: #d9962a; }
+.rail .now .o + .k { fill: #a3152b; }
+.rail g { transform-box: fill-box; transform-origin: center; }
+.rail g.on { transform: rotate(45deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .rail g { transition: transform .6s var(--ease); }
+  @supports (animation-timeline: view()) {                /* aylantirilgan sari ochiladi; qo‘llamaydigan brauzerda to‘liq turadi */
+    .rail { animation: och linear both; animation-timeline: view(block auto 22%); animation-range: entry-crossing 0% entry-crossing 100%; }
+    @keyframes och { from { clip-path: inset(-2rem -2rem 100% -2rem); } to { clip-path: inset(-2rem); } }
+  }
 }
-.path li:last-child { padding-bottom: 0; }
-.path li:last-child::before { bottom: .2rem; }
 .path time { font-stretch: 118%; font-weight: 700; font-size: 1.25rem; line-height: 1.3; }
 .path time span { display: block; font-stretch: 100%; font-weight: 400; font-size: 1rem; color: var(--kul); }
 .path h3 { font-size: 1.1875rem; font-weight: 700; line-height: 1.4; }
@@ -230,7 +242,7 @@ dialog::backdrop { background: rgb(12 13 40 / .55); overflow: hidden; overscroll
   .senses span { grid-column: 2; }
   .post { grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: .6rem; }
   .post small { grid-column: 2; text-align: left; }
-  .path li { grid-template-columns: minmax(0, 1fr); }
+  .path li { grid-template-columns: minmax(0, 1fr); padding-left: 4.1rem; }
   .path time span { display: inline; margin-left: .4rem; }
 }
 /* juda tor ekranda mavzu tugmasi menyu ichida qoladi */
@@ -307,7 +319,7 @@ dialog::backdrop { background: rgb(12 13 40 / .55); overflow: hidden; overscroll
 
   <section class="sec path" aria-labelledby="pathT">
     <h2 id="pathT">Yo‘lim</h2>
-    <ol>
+    <div class="tl"><ol>
       <li><time datetime="2015">2015</time><div><h3>Maktabga qabul</h3><p>Umumiy o‘rta ta’lim maktabida 7 yil davomida tahsil oldim.</p></div></li>
       <li><time datetime="2022">2022</time><div><h3>Ixtisoslashtirilgan maktabga qabul</h3><p>Bo‘stonliq tumani ixtisoslashtirilgan maktabida yangi bosqichni boshladim.</p></div></li>
       <li><time datetime="2023">2023</time><div><h3>IELTS imtihoni</h3><p>Ustozlarimdan o‘rganganlarim asosida IELTS imtihonini muvaffaqiyatli topshirdim.</p></div></li>
@@ -315,7 +327,7 @@ dialog::backdrop { background: rgb(12 13 40 / .55); overflow: hidden; overscroll
       <li><time datetime="2025">2025</time><div><h3>Sertifikatlar va dizayn</h3><p>Milliy sertifikat imtihonlarini topshirdim va grafik dizayn bilan qiziqa boshladim.</p></div></li>
       <li><time datetime="2026">2026</time><div><h3>Bitiruvchi va yangi bilimlar</h3><p>Maktabni tamomladim. Dasturlash, grafik dizayn va AI sohasida yangi narsalarni o‘rgandim.</p></div></li>
       <li aria-current="step"><time datetime="2026-09">2026 <span>sentabrdan hozirgacha</span></time><div><h3>CSPU, Class of ’30</h3><p>Chirchiq davlat pedagogika universitetining 1-kurs talabasiman. Hozir o‘z ustimda ishlayapman.</p></div></li>
-    </ol>
+    </ol></div>
   </section>
 </main>
 
@@ -652,6 +664,42 @@ function showCountdown(row) {
   $('#weave').addEventListener('click', () => show((want + 1) % MOTIFS.length));
   mark(0);
   new ResizeObserver(size).observe(box);
+})();
+
+/* ═════════ Yo‘lim: koshin ustun ═════════
+   Yulduzlar har bir yil qatoriga to‘g‘rilanadi. Ro‘yxat bazadan yangilansa yoki eni o‘zgarsa, qayta chiziladi. */
+(function pathRail() {
+  const tl = $('.tl'), ol = $('ol', tl), X = 25, R = 23, n1 = n => +n.toFixed(1);
+  const yulduz = (y, r) => 'M' + Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8, q = i % 2 ? r * .7654 : r; return n1(X + Math.sin(a) * q) + ' ' + n1(y - Math.cos(a) * q); }).join('L') + 'Z';
+  tl.insertAdjacentHTML('afterbegin', '<svg class="rail" aria-hidden="true" width="50"></svg>');
+  const rail = $('.rail', tl);
+  let key = '';
+  function draw() {
+    const top = tl.getBoundingClientRect().top, h = Math.ceil(tl.offsetHeight), li = [...ol.children];
+    const ys = li.map(l => { const t = $('time', l); return t.getBoundingClientRect().top - top + parseFloat(getComputedStyle(t).lineHeight) / 2; });
+    const now = li.findIndex(l => l.hasAttribute('aria-current')), k = [h, now, ...ys.map(n1)].join();
+    if (!h || k === key) return;
+    key = k;
+    let s = `<defs><pattern id="girih" width="14" height="28" patternUnits="userSpaceOnUse" x="${X - 7}"><path class="l" d="M0 0L14 14L0 28M14 0L0 14L14 28"/><path class="k l" d="${yulduz(21, 5)}" transform="translate(${7 - X})"/></pattern></defs>`;
+    ys.slice(0, -1).forEach((y, i) => {
+      const a = y + R, b = ys[i + 1] - R, ustun = (w, p) => `M${X} ${n1(a + p)}l${w} ${w}V${n1(b - p - w)}l${-w} ${w}l${-w} ${-w}V${n1(a + p + w)}Z`;
+      if (b - a < 28) { s += `<path class="h" d="M${X} ${n1(a)}V${n1(b)}"/>`; return; }
+      s += `<path class="h" d="${ustun(12, 0)}"/><path class="k" d="${ustun(7.5, 6)}"/><path d="${ustun(7.5, 6)}" fill="url(#girih)"/>`;
+    });
+    ys.forEach((y, i) => {
+      const barg = Array.from({ length: 8 }, (_, j) => `<path class="l" d="M${X} ${n1(y - 7)}l-2.4 -3.5l2.4 -4l2.4 4Z" transform="rotate(${j * 45} ${X} ${n1(y)})"/>`).join('');
+      s += `<g${i === now ? ' class="now"' : ''}><path class="h" d="${yulduz(y, R)}"/><path class="k" d="${yulduz(y, R - 5)}"/>${barg}<path class="o" d="M${X - 6.4} ${n1(y)}a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0Z"/><path class="k" d="${yulduz(y, 4.4)}"/></g>`;
+    });
+    rail.setAttribute('height', h);
+    rail.innerHTML = s;
+  }
+  new ResizeObserver(draw).observe(tl);
+  new MutationObserver(draw).observe(ol, { childList: true });
+  document.fonts?.ready.then(draw);
+  draw();
+  const aylan = e => { const i = e.type === 'pointerover' ? [...ol.children].indexOf(e.target.closest('li')) : -1; $$('g', rail).forEach((g, j) => g.classList.toggle('on', i === j)); };
+  ol.addEventListener('pointerover', aylan);
+  ol.addEventListener('pointerleave', aylan);
 })();
 
 /* ═════════ Mavzu ═════════ */
