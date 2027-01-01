@@ -14,10 +14,10 @@
     chatLink.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 18.5 4 22l3.6-1.9A8.5 8.5 0 1 0 5 18.5Z"></path></svg>';
     themeToggle.insertAdjacentElement('beforebegin', chatLink);
   }
-  const setTheme = (theme) => {
+  const setTheme = (theme, save = true) => {
     const isLight = theme === 'light';
     document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
-    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    if (save) localStorage.setItem('theme', isLight ? 'light' : 'dark');
     if (themeMeta) themeMeta.content = isLight ? '#f7f7f3' : '#05061a';
     if (themeToggle) {
       themeToggle.setAttribute('aria-pressed', String(isLight));
@@ -27,7 +27,7 @@
       themeToggle.innerHTML = themeIcons[nextTheme === 'dark' ? 'moon' : 'sun'];
     }
   };
-  setTheme(document.documentElement.dataset.theme || 'dark');
+  if (themeToggle) setTheme(document.documentElement.dataset.theme || 'dark', false);
   themeToggle?.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
 
   if (!document.body.classList.contains('admin-page') && !document.body.classList.contains('chat-page')) {

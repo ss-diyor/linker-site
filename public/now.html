@@ -1,66 +1,101 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Diyorbek Sultanov hozir nimalar bilan shug‘ullanayotgani, o‘qiyotgani va ko‘rayotgani haqida."><meta name="theme-color" content="#05061a"><meta name="author" content="Diyorbek Sultanov">
-  <link rel="canonical" href="https://diyorsultanov.uz/now">
-  <meta property="og:title" content="Hozir — Diyorbek Sultanov"><meta property="og:description" content="Diyorbek Sultanovning hozirgi qiziqishlari, kitoblari va media diary’si."><meta property="og:url" content="https://diyorsultanov.uz/now"><meta property="og:type" content="website"><meta property="og:image" content="https://diyorsultanov.uz/og.png"><meta name="twitter:card" content="summary_large_image">
-  <title>Hozir — Diyorbek Sultanov</title>
-    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/styles.css">
-  <script>
-    (() => {
-      const savedTheme = localStorage.getItem('theme');
-      document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
-    })();
-  </script>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hozir — Diyorbek Sultanov</title>
+<meta name="description" content="Diyorbek Sultanov hozir nimalar bilan shug‘ullanayotgani, o‘qiyotgani va ko‘rayotgani haqida.">
+<meta name="author" content="Diyorbek Sultanov">
+<link rel="canonical" href="https://diyorsultanov.uz/now">
+<meta property="og:title" content="Hozir — Diyorbek Sultanov">
+<meta property="og:description" content="Diyorbek Sultanovning hozirgi qiziqishlari, kitoblari va media diary’si.">
+<meta property="og:url" content="https://diyorsultanov.uz/now">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://diyorsultanov.uz/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f7fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13153b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<script>try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wdth,wght@0,75..125,300..900;1,75..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/sahifa.css?v=1">
 </head>
-<body class="minimal-home minimal-now-page">
-  <div class="page-loader" role="status" aria-label="Sahifa yuklanmoqda"><span class="loading-spinner" aria-hidden="true"></span></div>
-  <a class="skip-link" href="#main">Asosiy kontentga o‘tish</a>
-  <div class="minimal-page">
-    <button class="theme-toggle" type="button" aria-label="Light themega o'tish" aria-pressed="false"><span class="theme-toggle-label">light</span></button>
-    <main id="main" class="minimal-main">
-      <header class="minimal-hero reveal visible"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">bosh sahifa</a><span aria-hidden="true">›</span><span aria-current="page">hozirda</span></nav><h1>Hozir</h1><p>what I’m into lately</p></header>
+<body id="top" class="minimal-now-page">
+<a class="skip" href="#main">Asosiy kontentga o‘tish</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m21 21-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
 
-      <section class="now-focus reveal visible" aria-labelledby="focus-title">
-        <p class="section-label" id="focus-title">currently focused on</p>
-        <p class="now-focus-text" id="now-focus-text" hidden></p>
-      </section>
-
-      <section class="now-section reveal visible" aria-labelledby="reading-title">
-        <div class="now-section-heading"><h2 id="reading-title">E-javon</h2><span aria-hidden="true">books</span></div>
-        <div class="now-tabs" role="tablist" aria-label="Kitoblar holati">
-          <button class="now-tab is-active" id="book-tab-finished" role="tab" aria-selected="true" aria-controls="book-panel-finished" data-tab-group="books" data-status="finished">O‘qidim</button>
-          <button class="now-tab" id="book-tab-reading" role="tab" aria-selected="false" aria-controls="book-panel-reading" data-tab-group="books" data-status="reading" tabindex="-1">O‘qiyapman</button>
-          <button class="now-tab" id="book-tab-paused" role="tab" aria-selected="false" aria-controls="book-panel-paused" data-tab-group="books" data-status="paused" tabindex="-1">O‘qimoqchiman</button>
-        </div>
-        <div class="now-panel is-active" id="book-panel-finished" data-loading="true" data-tab-group="books" role="tabpanel" aria-labelledby="book-tab-finished" tabindex="0"><div class="loading-state" role="status"><span class="loading-spinner" aria-hidden="true"></span><span>Yuklanmoqda…</span></div></div>
-        <div class="now-panel" id="book-panel-reading" data-loading="true" data-tab-group="books" role="tabpanel" aria-labelledby="book-tab-reading" tabindex="0" hidden><div class="loading-state" role="status"><span class="loading-spinner" aria-hidden="true"></span><span>Yuklanmoqda…</span></div></div>
-        <div class="now-panel" id="book-panel-paused" data-loading="true" data-tab-group="books" role="tabpanel" aria-labelledby="book-tab-paused" tabindex="0" hidden><div class="loading-state" role="status"><span class="loading-spinner" aria-hidden="true"></span><span>Yuklanmoqda…</span></div></div>
-      </section>
-
-      <section class="now-section reveal visible" aria-labelledby="media-title">
-        <div class="now-section-heading"><h2 id="media-title">Kino kundalik</h2><span aria-hidden="true">films · series · more</span></div>
-        <div class="now-tabs" role="tablist" aria-label="Kino kundalik holati">
-          <button class="now-tab is-active" id="tab-watched" role="tab" aria-selected="true" aria-controls="panel-watched" data-tab-group="media" data-status="watched">Ko‘rganlarim</button>
-          <button class="now-tab" id="tab-watching" role="tab" aria-selected="false" aria-controls="panel-watching" data-tab-group="media" data-status="watching" tabindex="-1">Hozir ko‘ryapman</button>
-          <button class="now-tab" id="tab-watchlist" role="tab" aria-selected="false" aria-controls="panel-watchlist" data-tab-group="media" data-status="watchlist" tabindex="-1">Ko‘rmoqchiman</button>
-        </div>
-        <div class="now-panel is-active" id="panel-watched" data-loading="true" data-tab-group="media" role="tabpanel" aria-labelledby="tab-watched" tabindex="0"><div class="loading-state" role="status"><span class="loading-spinner" aria-hidden="true"></span><span>Yuklanmoqda…</span></div></div>
-        <div class="now-panel" id="panel-watching" data-loading="true" data-tab-group="media" role="tabpanel" aria-labelledby="tab-watching" tabindex="0" hidden><div class="loading-state" role="status"><span class="loading-spinner" aria-hidden="true"></span><span>Yuklanmoqda…</span></div></div>
-        <div class="now-panel" id="panel-watchlist" data-loading="true" data-tab-group="media" role="tabpanel" aria-labelledby="tab-watchlist" tabindex="0" hidden><div class="loading-state" role="status"><span class="loading-spinner" aria-hidden="true"></span><span>Yuklanmoqda…</span></div></div>
-      </section>
-    </main>
-    <section class="now-detail-modal" id="now-detail-modal" hidden aria-labelledby="now-detail-title" aria-modal="true" role="dialog">
-      <div class="now-detail-backdrop" data-modal-close></div>
-      <div class="now-detail-dialog" role="document">
-        <button class="now-detail-close" type="button" data-modal-close aria-label="Oynani yopish">×</button>
-        <div id="now-detail-content"></div>
-      </div>
-    </section>
-    <footer class="minimal-footer"><span>© 2027 Diyorbek Sultanov</span></footer>
+<header class="top">
+  <a class="home" href="/">Diyorbek Sultanov</a>
+  <nav class="links" aria-label="Asosiy menyu">
+    <a href="/about">O‘zim haqimda</a>
+    <a href="/now" aria-current="page">Hozirda</a>
+    <a href="/tools">Vositalar</a>
+    <a href="/words/">Words</a>
+    <a href="/playlist">Playlist</a>
+  </nav>
+  <div class="acts">
+    <button class="act" type="button" id="openSearch" aria-haspopup="dialog">
+      <svg aria-hidden="true"><use href="#i-search"/></svg><span class="wide">Qidirish</span><span class="only-s">Menyu</span>
+    </button>
+    <button class="act icon" type="button" id="themeBtn">
+      <svg class="i-sun" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i-moon" aria-hidden="true"><use href="#i-sun"/></svg>
+      <span class="vh i-sun">Qorong‘i ko‘rinishga o‘tish</span><span class="vh i-moon">Yorug‘ ko‘rinishga o‘tish</span>
+    </button>
   </div>
-  <script src="/assets/vendor/supabase.js"></script><script src="/assets/js/supabase-config.js"></script><script src="/assets/data/now.js"></script><script src="/assets/js/script.js"></script><script src="/assets/js/now-db.js"></script>
+</header>
+
+<main id="main">
+<header class="bosh">
+  <div class="bosh-matn"><h1>Hozir</h1><p class="gloss"><i>ravish</i> Shu kunlarda nima o‘qiyapman va nima ko‘ryapman.</p></div>
+  <section class="now-focus" aria-labelledby="focus-title"><p class="section-label" id="focus-title">Asosiy e’tiborim</p><p class="now-focus-text" id="now-focus-text" hidden></p></section>
+</header>
+<div class="javon" id="javon" aria-hidden="true"></div><div class="taxta" aria-hidden="true"></div>
+<section class="sec now-section" aria-labelledby="reading-title">
+  <div class="now-section-heading"><h2 id="reading-title">E-javon</h2><div class="now-tabs" role="tablist" aria-label="Kitoblar holati">
+    <button class="now-tab is-active" id="book-tab-finished" role="tab" aria-selected="true" aria-controls="book-panel-finished" data-tab-group="books" data-status="finished">O‘qidim</button>
+    <button class="now-tab" id="book-tab-reading" role="tab" aria-selected="false" aria-controls="book-panel-reading" data-tab-group="books" data-status="reading" tabindex="-1">O‘qiyapman</button>
+    <button class="now-tab" id="book-tab-paused" role="tab" aria-selected="false" aria-controls="book-panel-paused" data-tab-group="books" data-status="paused" tabindex="-1">O‘qimoqchiman</button>
+  </div></div>
+  <div class="now-panel is-active" id="book-panel-finished" data-loading="true" data-tab-group="books" role="tabpanel" aria-labelledby="book-tab-finished" tabindex="0"><div class="loading-state" role="status">Yuklanmoqda…</div></div>
+  <div class="now-panel" id="book-panel-reading" data-loading="true" data-tab-group="books" role="tabpanel" aria-labelledby="book-tab-reading" tabindex="0" hidden><div class="loading-state" role="status">Yuklanmoqda…</div></div>
+  <div class="now-panel" id="book-panel-paused" data-loading="true" data-tab-group="books" role="tabpanel" aria-labelledby="book-tab-paused" tabindex="0" hidden><div class="loading-state" role="status">Yuklanmoqda…</div></div>
+</section>
+<section class="sec now-section" aria-labelledby="media-title">
+  <div class="now-section-heading"><h2 id="media-title">Kino kundalik</h2><div class="now-tabs" role="tablist" aria-label="Kino kundalik holati">
+    <button class="now-tab is-active" id="tab-watched" role="tab" aria-selected="true" aria-controls="panel-watched" data-tab-group="media" data-status="watched">Ko‘rganlarim</button>
+    <button class="now-tab" id="tab-watching" role="tab" aria-selected="false" aria-controls="panel-watching" data-tab-group="media" data-status="watching" tabindex="-1">Hozir ko‘ryapman</button>
+    <button class="now-tab" id="tab-watchlist" role="tab" aria-selected="false" aria-controls="panel-watchlist" data-tab-group="media" data-status="watchlist" tabindex="-1">Ko‘rmoqchiman</button>
+  </div></div>
+  <div class="now-panel is-active" id="panel-watched" data-loading="true" data-tab-group="media" role="tabpanel" aria-labelledby="tab-watched" tabindex="0"><div class="loading-state" role="status">Yuklanmoqda…</div></div>
+  <div class="now-panel" id="panel-watching" data-loading="true" data-tab-group="media" role="tabpanel" aria-labelledby="tab-watching" tabindex="0" hidden><div class="loading-state" role="status">Yuklanmoqda…</div></div>
+  <div class="now-panel" id="panel-watchlist" data-loading="true" data-tab-group="media" role="tabpanel" aria-labelledby="tab-watchlist" tabindex="0" hidden><div class="loading-state" role="status">Yuklanmoqda…</div></div>
+</section>
+</main>
+
+<section class="now-detail-modal" id="now-detail-modal" hidden aria-labelledby="now-detail-title" aria-modal="true" role="dialog">
+  <div class="now-detail-backdrop" data-modal-close></div>
+  <div class="now-detail-dialog" role="document">
+    <button class="now-detail-close" type="button" data-modal-close aria-label="Oynani yopish">×</button>
+    <div id="now-detail-content"></div>
+  </div>
+</section>
+
+<footer class="end">
+  <a class="keyingi" href="/tools"><span>Keyingi sahifa</span><b class="big">Vositalar</b></a>
+  <div class="fine"><span>© 2027 Diyorbek Sultanov</span><a href="/chat">Chat</a><a href="#top">Yuqoriga</a></div>
+  <canvas id="chet" aria-hidden="true"></canvas>
+</footer>
+<script src="/assets/vendor/supabase.js"></script>
+<script src="/assets/js/supabase-config.js"></script>
+<script src="/assets/data/now.js"></script>
+<script src="/assets/js/script.js"></script>
+<script src="/assets/js/now-db.js"></script>
+<script src="/assets/js/sahifa.js?v=1"></script>
 </body>
 </html>
