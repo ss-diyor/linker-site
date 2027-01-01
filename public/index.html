@@ -97,6 +97,10 @@ h1 { font-size: clamp(3rem, min(10vw, 17svh), 11rem); line-height: .94; letter-s
 h1 span { display: block; }
 .gloss { margin-top: 1.1rem; max-width: 37rem; font-size: 1.125rem; }
 .gloss i { color: var(--kul); margin-right: .35em; }
+.gloss .asl { white-space: nowrap; margin-right: .5em; }
+.gloss .asl a { text-decoration: underline var(--chok) .08em; text-underline-offset: .2em; transition: text-decoration-color .2s; }
+.gloss .asl a:hover { text-decoration-color: currentColor; }
+.gloss bdi { font-family: "Segoe UI", "SF Arabic", "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", sans-serif; font-size: 1.1em; line-height: 1; }
 
 .senses { counter-reset: s; border-top: 1px solid var(--chok); }
 .senses a {
@@ -286,7 +290,7 @@ dialog::backdrop { background: rgb(12 13 40 / .55); overflow: hidden; overscroll
     <div class="entry">
       <div>
         <h1 id="name"><span>Diyorbek </span><span>Sultanov</span></h1>
-        <p class="gloss"><i>atoqli ot</i> Ko‘pchilik meni shunchaki Diyor deydi. Bu yerda o‘qiyotgan, yasayotgan va yig‘ayotgan narsalarim turadi. Hammasi shunchaki qiziqishdan.</p>
+        <p class="gloss"><span class="asl"><a href="https://uz.wikipedia.org/wiki/Arab_tili" target="_blank" rel="noopener">arabcha</a>: <bdi lang="ar" dir="rtl">ديار</bdi></span> <i>atoqli ot</i> Ko‘pchilik meni shunchaki Diyor deydi. Bu yerda o‘qiyotgan, yasayotgan va yig‘ayotgan narsalarim turadi. Hammasi shunchaki qiziqishdan.</p>
       </div>
       <nav class="senses" id="senses" aria-label="Sahifalar">
         <a href="/about"><b>O‘zim haqimda</b><span>CSPU, ingliz tili, Class of ’30</span></a>
