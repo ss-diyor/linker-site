@@ -284,7 +284,7 @@ function toast(msg) {
     <button class="act" type="button" id="closeDlg">Yopish</button></div><div id="list" role="listbox" aria-label="Natijalar"></div></dialog><div class="toast" id="toast" role="status"></div>`);
   const dlg = $('#dlg'), q = $('#q'), list = $('#list'), MAIL = 'diyorbeksultanov.cspu@gmail.com';
   const items = [
-    ...[['Bosh sahifa', '/', 'yangiliklar va yo‘lim'], ['O‘zim haqimda', '/about', 'talaba, ta’lim, ko‘nikmalar'], ['Hozirda', '/now', 'kitoblar va kinolar'], ['Vositalar', '/tools', 'to‘rtta vosita'], ['Words', '/words/', 'shaxsiy lug‘at'], ['Playlist', '/playlist', 'musiqa'], ['Chat', '/chat', 'hamjamiyat suhbati']].map(([t, u, s]) => ({ g: 'Sahifalar', t, s, u })),
+    ...[['Bosh sahifa', '/', 'yangiliklar va yo‘lim'], ['O‘zim haqimda', '/about', 'talaba, ta’lim, ko‘nikmalar'], ['Hozirda', '/now', 'kitoblar va kinolar'], ['Vositalar', '/tools', 'to‘rtta vosita'], ['Words', '/words/', 'shaxsiy lug‘at'], ['Playlist', '/playlist', 'musiqa']].map(([t, u, s]) => ({ g: 'Sahifalar', t, s, u })),
     ...[['Parol generatori', '/tools/password-generator', 'kuchli parol'], ['QR kod generatori', '/tools/qr-code-generator', 'matn yoki havola'], ['So‘z va belgi sanagich', '/tools/word-counter', 'matn tahlili'], ['Markdown tahriri', '/tools/markdown-editor', '.md fayl']].map(([t, u, s]) => ({ g: 'Vositalar', t, s, u })),
     ...[['Telegram', 'https://t.me/diyorsultanov', '@diyorsultanov'], ['GitHub', 'https://github.com/ss-diyor', 'ss-diyor'], ['LinkedIn', 'https://www.linkedin.com/in/diyorbek-sultanov', 'diyorbek-sultanov'], ['X', 'https://x.com/ozbekfarzandi', '@ozbekfarzandi'], ['Letterboxd', 'https://boxd.it/ka3IV', 'ko‘rgan kinolarim'], ['Spotify', 'https://open.spotify.com/user/313bom6hthxk5sgbo5mr3lxzrkzu', 'musiqa'], ['Mutolaa', 'https://mutolaa.com/davra/profile/Sultanov', 'kitoblar'], ['Discord', 'https://discord.com/users/zephyri.us', 'zephyri.us']].map(([t, u, s]) => ({ g: 'Ijtimoiy tarmoqlar', t, s, u, x: 1 })),
     { g: 'Amallar', t: 'Emailni nusxalash', s: '', run: () => navigator.clipboard.writeText(MAIL).then(() => toast('Email nusxalandi'), () => toast(MAIL)) },
@@ -378,29 +378,33 @@ if (sahifa('minimal-now-page')) (() => {
   });
 })();
 
-/* ═════════ Parol: har bir belgi bitta koshin ═════════ */
-if ($('#devor')) (() => {
-  const devor = $('#devor'), out = $('#password-output');
+/* ═════════ Vositalar: ko‘rgazmadagi natijalar haqiqiy ═════════ */
+const tur = c => /[A-Z]/.test(c) ? 'u' : /[a-z]/.test(c) ? 'l' : /\d/.test(c) ? 'n' : 's';
+const ranglar = t => [...t].map(c => `<span class="tur ${tur(c)}">${esc(c)}</span>`).join('');
+if ($('#j-parol')) (() => {
+  const el = $('#j-parol'), BELGI = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+=?';
+  const bitta = () => { const a = new Uint32Array(1); do crypto.getRandomValues(a); while (a[0] >= 4294967296 - 4294967296 % BELGI.length); return BELGI[a[0] % BELGI.length]; };
+  let soat = 0;
+  function yangi() {                                                  // harflar chapdan o‘ngga birma-bir joyiga tushadi
+    const t = Array.from({ length: 12 }, bitta); let k = calm.matches ? 12 : 0;
+    clearInterval(soat);
+    const qadam = () => { el.innerHTML = ranglar(t.map((c, i) => i < k ? c : bitta()).join('')); if (k++ >= 12) clearInterval(soat); };
+    qadam(); if (k <= 12) soat = setInterval(qadam, 38);
+  }
+  yangi(); el.closest('a').addEventListener('pointerenter', yangi); el.closest('a').addEventListener('focus', yangi);
+  const qr = $('#j-qr'); if (window.QRCode) { new QRCode(qr, { text: 'https://diyorsultanov.uz', width: 250, height: 250, colorDark: '#14121b', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); qr.removeAttribute('title'); }
+})();
+
+/* ═════════ Parol: belgilar turiga qarab rangda ═════════ */
+if ($('#password-output')) (() => {
+  const out = $('#password-output');
   kuzat(out, () => {
-    const t = $('.tool-checks input:checked') ? [...out.textContent] : [], keng = devor.clientWidth > 520;
-    devor.style.setProperty('--n', Math.max(5, Math.ceil(Math.sqrt(t.length * (keng ? 2.3 : 1.25)))));
-    devor.innerHTML = t.map((c, i) => `<span class="kosh yangi ${/[A-Z]/.test(c) ? 'u' : /[a-z]/.test(c) ? 'l' : /\d/.test(c) ? 'n' : 's'}" style="--i:${i}">${esc(c)}</span>`).join('');
+    const t = out.textContent, bor = $('.tool-checks input:checked') && t !== '—';
+    out.classList.toggle('xabar', !bor);
+    if (!bor || $('.tur', out)) return;
+    out.style.setProperty('--n', t.length); out.innerHTML = ranglar(t);
   });
 })();
-
-/* ═════════ So‘z sanagich: cho‘t ═════════ */
-if ($('#chot')) (() => {
-  const chot = $('#chot');
-  chot.innerHTML = ['O‘n ming', 'Ming', 'Yuz', 'O‘n', 'Bir'].map(n => `<div><span>${n}</span><div class="sim" style="display:block">${Array.from({ length: 10 }, (_, k) => `<i style="--k:${k};--j:1"></i>`).join('')}</div></div>`).join('');
-  kuzat($('#word-count'), () => {
-    const d = String(Math.min(99999, +$('#word-count').textContent.replace(/\D/g, '') || 0)).padStart(5, '0');
-    $$('.sim', chot).forEach((s, r) => $$('i', s).forEach((t, k) => t.style.setProperty('--j', k < +d[r] ? 0 : 1)));
-  });
-})();
-
-/* ═════════ QR va Markdown: naqshli hoshiya va unvon ═════════ */
-fon($('.qr-preview-wrap'), 0, 520);
-fon($('.unvon'), 2, 440);
 
 /* ═════════ Words: bosh harf va A–Z o‘yiqlari ═════════ */
 if (sahifa('words-page')) (() => {
@@ -420,62 +424,32 @@ if (sahifa('words-page')) (() => {
   $('#word-search').addEventListener('input', () => $('.active', idx)?.classList.remove('active'));
 })();
 
-/* ═════════ Playlist: torlar ═════════
-   Har bir tor bitta folder rangida. Ustidan o‘tilsa tebranadi, bosilsa ovoz ham chiqadi. */
+/* ═════════ Playlist: har bir folder bitta kasseta ═════════
+   Korpus folder rangida, yorliqda nomi, chap g‘altakdagi lenta treklar soniga qarab qalinlashadi. */
 if (sahifa('playlist-page')) (() => {
-  const box = $('.bezak'), cv = $('#torlar'), g = cv.getContext('2d'), grid = $('#playlist-folders-grid'), KUY = [146.8, 164.8, 196, 220, 246.9, 293.7, 329.6, 392, 440, 493.9];
-  let W = 0, H = 0, torlar = [], raf = 0, oldY = null, audio, bosh;
-  const yorqin = h => { const [r, gg, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return .299 * r + .587 * gg + .114 * b < 75 ? `color-mix(in srgb, ${h} 45%, #aeb3da)` : h; };
-  function yig() {
-    const r = $$('.playlist-folder-card', grid).map(c => c.style.getPropertyValue('--folder-color').trim()), bitta = $('.playlist-current-folder-cover')?.style.getPropertyValue('--folder-color').trim();
-    const c = bitta && !$('#playlist-current-folder').hidden ? [bitta, bitta] : r.length > 1 ? r : ['#f3bd62', '#f5f2ea'];   // dutorda ham tor ikkita
-    if (c.join() === torlar.map(t => t.c).join()) return;
-    torlar = c.slice(0, 12).map(c => ({ c, k: yorqin(c), a: 0, f: 0, x: .5 })); chiz();
-  }
-  const ty = i => H * (.14 + .72 * (torlar.length > 1 ? i / (torlar.length - 1) : .5));
-  function chiz() {
-    if (!W) return;
-    g.clearRect(0, 0, W, H);
-    const x0 = W * .14, x1 = W;
-    bosh ||= naqsh(4, 120 * zichlik);                                 // dastaning naqshli boshi
-    const b = x0 - 14; for (let y = 0; y < H; y += b) g.drawImage(bosh, 0, y, b, b);
-    g.fillStyle = '#322f3d'; for (let k = 1; k < 20; k++) { const x = x0 + (x1 - x0) * 1.35 * (1 - 2 ** (-k / 12)); if (x < W) g.fillRect(x, H * .07, 2, H * .86); }   // pardalar
-    g.fillStyle = '#f5f2ea'; g.fillRect(x0 - 5, H * .07, 5, H * .86); g.fillStyle = '#d9962a'; g.fillRect(x0 - 11, H * .07, 3, H * .86);   // xarrak
-    torlar.forEach((t, i) => {
-      const y = ty(i), q = Math.sin(t.f) * t.a, yogon = 5 - 3.2 * i / Math.max(1, torlar.length - 1);
-      g.fillStyle = '#14121b'; g.beginPath(); g.arc(W * .05, y, 13, 0, 7); g.fill(); g.fillStyle = '#f5f2ea'; g.beginPath(); g.arc(W * .05, y, 9, 0, 7); g.fill(); g.fillStyle = '#a3152b'; g.beginPath(); g.arc(W * .05, y, 4, 0, 7); g.fill();
-      g.strokeStyle = t.k; g.lineWidth = yogon; g.beginPath(); g.moveTo(W * .05, y);
-      g.lineTo(x0, y); g.quadraticCurveTo(x0 + (x1 - x0) * t.x, y + q * 2, x1, y); g.stroke();
-    });
-  }
-  function yur() {
-    let bor = false;
-    for (const t of torlar) { if (t.a < .25) { t.a = 0; continue; } t.f += .95; t.a *= .955; bor = true; }
-    chiz(); raf = bor ? requestAnimationFrame(yur) : 0;
-  }
-  function chert(i, x = W * .5, ovoz) {
-    const t = torlar[i]; if (!t) return;
-    if (!calm.matches) { t.a = Math.min(H / torlar.length * .42, 16); t.f = Math.PI / 2; t.x = Math.max(.15, Math.min(.85, (x - W * .14) / (W * .86))); raf ||= requestAnimationFrame(yur); }
-    if (ovoz) chal(KUY[Math.round(i * 9 / Math.max(6, torlar.length - 1))]);
-  }
-  function chal(hz) {                                                 // Karplus–Strong: chertilgan tor ovozi
-    try {
-      audio ||= new AudioContext(); audio.resume();
-      const n = audio.sampleRate, p = Math.round(n / hz), b = audio.createBuffer(1, n * 1.6, n), d = b.getChannelData(0);
-      for (let i = 0; i < d.length; i++) d[i] = i < p ? Math.random() * 2 - 1 : .497 * (d[i - p] + d[i - p + 1]);
-      const s = audio.createBufferSource(), v = audio.createGain(); v.gain.value = .22; s.buffer = b; s.connect(v).connect(audio.destination); s.start();
-    } catch {}
-  }
-  const joy = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  box.addEventListener('pointermove', e => { const [x, y] = joy(e); if (oldY !== null) torlar.forEach((_, i) => { if ((oldY - ty(i)) * (y - ty(i)) <= 0 && oldY !== y) chert(i, x); }); oldY = y; });
-  box.addEventListener('pointerleave', () => { oldY = null; });
-  box.addEventListener('click', e => { const [x, y] = joy(e); let k = 0; torlar.forEach((_, i) => { if (Math.abs(ty(i) - y) < Math.abs(ty(k) - y)) k = i; }); chert(k, x, true); });
-  grid.addEventListener('pointerover', e => { const c = e.target.closest('.playlist-folder-card'); if (c && !c.contains(e.relatedTarget)) chert([...grid.children].indexOf(c)); });
-  new ResizeObserver(() => { W = box.clientWidth; H = box.clientHeight; cv.width = W * zichlik; cv.height = H * zichlik; g.setTransform(zichlik, 0, 0, zichlik, 0, 0); chiz(); }).observe(box);
+  const grid = $('#playlist-folders-grid'), joriy = $('#playlist-current-folder'), royxat = $('#playlist-list');
+  const galtak = (x, lenta) => `<g transform="translate(${x} 100)">${lenta ? `<circle r="${lenta.toFixed(1)}" fill="#4a3026"/><circle r="${(lenta - 3).toFixed(1)}" fill="none" stroke="#6b4839" stroke-width="1"/>` : ''}<g class="galtak"><circle r="13" fill="#f5f2ea"/><circle r="8" fill="#14121b"/>${[0, 60, 120, 180, 240, 300].map(a => `<path d="M-1.5 -8.5h3v4h-3z" fill="#f5f2ea" transform="rotate(${a})"/>`).join('')}</g></g>`;
+  const kasseta = (nom, n, rasm) => `<span class="kasseta"><svg viewBox="0 0 320 204" aria-hidden="true">
+<path class="korpus" d="M12 1h296a11 11 0 0 1 11 11v180a11 11 0 0 1-11 11H12a11 11 0 0 1-11-11V12A11 11 0 0 1 12 1Z"/>
+<path d="M62 203l9-39h178l9 39Z" fill="#14121b" fill-opacity=".28"/>
+<g fill="#14121b" fill-opacity=".75"><circle cx="93" cy="186" r="5"/><circle cx="227" cy="186" r="5"/><path d="M124 180h9v9h-9zM187 180h9v9h-9z"/><circle cx="12" cy="12" r="3"/><circle cx="308" cy="12" r="3"/><circle cx="12" cy="192" r="3"/><circle cx="308" cy="192" r="3"/></g>
+<path d="M28 14h264a6 6 0 0 1 6 6v126a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6Z" fill="#f5f2ea"/>
+${rasm ? `<svg x="22" y="58" width="276" height="84" viewBox="0 0 276 84"><image href="${esc(rasm)}" width="276" height="84" preserveAspectRatio="xMidYMid slice"/></svg>` : '<path class="tasma" d="M22 58h276v84H22z"/>'}
+<path d="M104 74h112a26 26 0 0 1 0 52H104a26 26 0 0 1 0-52Z" fill="#14121b"${rasm ? ' fill-opacity=".38"' : ''} stroke="#f5f2ea" stroke-width="3"/>
+<svg x="80" y="75.500" width="160" height="49" viewBox="80 75.500 160 49">${galtak(108, n ? 14 + Math.min(1, Math.sqrt(n / 15)) * 30 : 0)}${galtak(212, n ? 15 : 0)}</svg>
+</svg><span class="kasseta-nom">${esc(nom)}</span><span class="kasseta-soni">${n ? `${n} ta trek` : 'hali bo‘sh'}</span></span>`;
+  const rasmi = el => $('image', el)?.getAttribute('href');
   kuzat($('#main'), () => {
-    yig();
-    const p = $('#playlist-current-folder');                          // folder ichidan ro‘yxatga qaytish yo‘li
-    if (!p.hidden && p.firstChild && !$('.playlist-folder-back', p)) p.insertAdjacentHTML('afterbegin', '<a class="playlist-folder-back" href="/playlist">Barcha folderlar</a>');
+    $$('.playlist-folder-card', grid).forEach(c => {
+      if ($('.kasseta', c)) return;
+      const v = $('.playlist-folder-visual', c);
+      v.innerHTML = kasseta($('strong', c).textContent, parseInt($('small', c).textContent) || 0, rasmi(v));
+    });
+    const c = $('.playlist-current-folder-cover', joriy), n = royxat.children.length;
+    if (!joriy.hidden && c && c.dataset.n !== String(n)) {
+      c.dataset.rasm ??= rasmi(c) || ''; c.dataset.n = n; c.innerHTML = kasseta($('h2', joriy).textContent, n, c.dataset.rasm);
+      if (!$('.playlist-folder-back', joriy)) joriy.insertAdjacentHTML('afterbegin', '<a class="playlist-folder-back" href="/playlist">Barcha folderlar</a>');
+    }
   });
 })();
 

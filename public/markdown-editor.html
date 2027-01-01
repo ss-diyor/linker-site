@@ -1,101 +1,119 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Markdown matnini yozing, jonli previewda ko‘ring va .md fayl qilib yuklab oling.">
-  <meta name="theme-color" content="#05061a">
-  <title>Markdown tahriri — Vositalar</title>
-    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css">
-  <link rel="stylesheet" href="/assets/css/tools.css">
-  <script>
-    const savedTheme = localStorage.getItem('theme');
-    document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown tahriri — Vositalar</title>
+<meta name="description" content="Markdown matnini yozing, jonli previewda ko‘ring va .md fayl qilib yuklab oling.">
+<meta name="theme-color" content="#f6f7fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13153b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<script>try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wdth,wght@0,75..125,300..900;1,75..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/sahifa.css?v=1">
 </head>
-<body class="minimal-home tools-page markdown-editor-page">
-  <div class="page-loader" role="status" aria-label="Sahifa yuklanmoqda"><span class="loading-spinner" aria-hidden="true"></span></div>
-  <a class="skip-link" href="#main">Asosiy kontentga o‘tish</a>
-  <div class="minimal-page">
-    <button class="theme-toggle" type="button" aria-label="Light themega o'tish" aria-pressed="false"><span class="theme-toggle-label">light</span></button>
-    <main id="main" class="minimal-main">
-      <header class="minimal-hero reveal visible">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">bosh sahifa</a><span aria-hidden="true">›</span>
-          <a href="/tools">vositalar</a><span aria-hidden="true">›</span>
-          <span aria-current="page">markdown tahriri</span>
-        </nav>
-        <h1>Markdown tahriri</h1>
-        <p>Markdown yozing, natijani jonli ko‘ring va .md fayl qilib yuklab oling.</p>
-      </header>
+<body id="top" class="tools-page vosita t-md markdown-editor-page">
+<a class="skip" href="#main">Asosiy kontentga o‘tish</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m21 21-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
 
-      <section class="markdown-editor-section reveal visible" aria-label="Markdown tahriri va preview">
-        <div class="markdown-editor-toolbar">
-          <label class="markdown-filename" for="markdown-filename">Fayl nomi
-            <input id="markdown-filename" type="text" value="hujjat" maxlength="80" autocomplete="off">
-          </label>
-          <div class="markdown-editor-actions">
-            <button id="clear-markdown" class="tool-button" type="button" disabled>Tozalash</button>
-            <button id="download-markdown" class="tool-primary" type="button" disabled>Markdown faylni yuklab olish</button>
-          </div>
-        </div>
-        <p id="markdown-help" class="markdown-help">Sarlavhalar, ro‘yxatlar, havolalar, kod bloklari, iqtiboslar, GFM jadvallari va boshqa Markdown imkoniyatlari qo‘llanadi.</p>
-
-        <div class="markdown-editor-grid">
-          <section class="markdown-pane" aria-labelledby="markdown-source-title">
-            <div class="markdown-pane-header">
-              <label id="markdown-source-title" for="markdown-source">Markdown matn</label>
-              <span>tahrirlash</span>
-            </div>
-            <p id="markdown-format-help" class="markdown-format-help">Matnni yozing, formatlash uchun so‘z yoki jumlani belgilang va yuqoridagi tugmani bosing. Belgilanmagan bo‘lsa, namuna kiritilib tanlanadi. Tagiga chizish previewda HTML orqali ko‘rsatiladi.</p>
-            <input id="markdown-open-file" class="markdown-file-input" type="file" accept=".md,.markdown,text/markdown,text/plain" tabindex="-1" aria-hidden="true">
-            <div id="markdown-format-toolbar" class="markdown-format-toolbar" role="toolbar" aria-label="Markdown formatlash tugmalari" aria-describedby="markdown-format-help">
-              <button class="markdown-format-button" type="button" data-md-action="open" aria-label="Markdown faylni ochish" title="Markdown faylni ochish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h7l2 2h9v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 8.5V5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1.5"/></svg></button>
-              <button class="markdown-format-button" type="button" data-md-action="undo" aria-label="Ortga qaytarish" title="Ortga qaytarish" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-2"/></svg></button>
-              <button class="markdown-format-button" type="button" data-md-action="redo" aria-label="Qayta bajarish" title="Qayta bajarish" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9h-9a7 7 0 0 0 0 14h2"/></svg></button>
-              <span class="markdown-toolbar-divider" role="separator" aria-orientation="vertical"></span>
-              <button class="markdown-format-button markdown-format-text" type="button" data-md-action="heading" aria-label="Sarlavha (H2)" title="Sarlavha (H2)">H2</button>
-              <button class="markdown-format-button markdown-format-text is-bold" type="button" data-md-action="bold" aria-label="Qalin (Ctrl+B)" title="Qalin (Ctrl+B)">B</button>
-              <button class="markdown-format-button markdown-format-text is-italic" type="button" data-md-action="italic" aria-label="Kursiv (Ctrl+I)" title="Kursiv (Ctrl+I)">I</button>
-              <button class="markdown-format-button markdown-format-text is-underline" type="button" data-md-action="underline" aria-label="Tagiga chizish (Ctrl+U)" title="Tagiga chizish (Ctrl+U)">U</button>
-              <button class="markdown-format-button markdown-format-text is-strike" type="button" data-md-action="strike" aria-label="Ustidan chizish" title="Ustidan chizish">S</button>
-              <span class="markdown-toolbar-divider" role="separator" aria-orientation="vertical"></span>
-              <button class="markdown-format-button markdown-format-text" type="button" data-md-action="ul" aria-label="Belgili ro‘yxat" title="Belgili ro‘yxat">☷</button>
-              <button class="markdown-format-button markdown-format-text" type="button" data-md-action="ol" aria-label="Raqamli ro‘yxat" title="Raqamli ro‘yxat">1.</button>
-              <button class="markdown-format-button" type="button" data-md-action="task" aria-label="Vazifalar ro‘yxati" title="Vazifalar ro‘yxati"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1 1 2-2m-3 7 1 1 2-2m-3 7 1 1 2-2"/></svg></button>
-              <button class="markdown-format-button markdown-format-text" type="button" data-md-action="quote" aria-label="Iqtibos" title="Iqtibos">❞</button>
-              <span class="markdown-toolbar-divider" role="separator" aria-orientation="vertical"></span>
-              <button class="markdown-format-button markdown-format-text is-code" type="button" data-md-action="inline-code" aria-label="Qator ichidagi kod" title="Qator ichidagi kod">&lt;/&gt;</button>
-              <button class="markdown-format-button" type="button" data-md-action="code-block" aria-label="Kod bloki" title="Kod bloki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/></svg></button>
-              <button class="markdown-format-button" type="button" data-md-action="link" aria-label="Havola qo‘shish" title="Havola qo‘shish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72"/></svg></button>
-              <button class="markdown-format-button" type="button" data-md-action="image" aria-label="Rasm qo‘shish" title="Rasm qo‘shish"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></button>
-              <button class="markdown-format-button" type="button" data-md-action="table" aria-label="Jadval qo‘shish" title="Jadval qo‘shish"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg></button>
-              <button class="markdown-format-button markdown-format-text" type="button" data-md-action="rule" aria-label="Ajratuvchi chiziq" title="Ajratuvchi chiziq">—</button>
-            </div>
-            <textarea id="markdown-source" class="markdown-source" spellcheck="false" aria-describedby="markdown-help markdown-format-help"></textarea>
-          </section>
-          <section class="markdown-pane" aria-labelledby="markdown-preview-title">
-            <div class="markdown-pane-header">
-              <h2 id="markdown-preview-title">Jonli preview</h2>
-              <span>ko‘rinish</span>
-            </div>
-            <article id="markdown-preview" class="markdown-preview" aria-label="Markdown natijasi">
-              <p class="markdown-empty">Markdown yozishni boshlang — natija shu yerda ko‘rinadi.</p>
-            </article>
-          </section>
-        </div>
-        <p id="markdown-status" class="markdown-status" role="status" aria-live="polite"></p>
-      </section>
-    </main>
-    <footer class="minimal-footer"><span>© 2027 Diyorbek Sultanov</span></footer>
+<header class="top">
+  <a class="home" href="/">Diyorbek Sultanov</a>
+  <nav class="links" aria-label="Asosiy menyu">
+    <a href="/about">O‘zim haqimda</a>
+    <a href="/now">Hozirda</a>
+    <a href="/tools" aria-current="true">Vositalar</a>
+    <a href="/words/">Words</a>
+    <a href="/playlist">Playlist</a>
+  </nav>
+  <div class="acts">
+    <button class="act" type="button" id="openSearch" aria-haspopup="dialog">
+      <svg aria-hidden="true"><use href="#i-search"/></svg><span class="wide">Qidirish</span><span class="only-s">Menyu</span>
+    </button>
+    <button class="act icon" type="button" id="themeBtn">
+      <svg class="i-sun" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i-moon" aria-hidden="true"><use href="#i-sun"/></svg>
+      <span class="vh i-sun">Qorong‘i ko‘rinishga o‘tish</span><span class="vh i-moon">Yorug‘ ko‘rinishga o‘tish</span>
+    </button>
   </div>
-  <script src="/assets/vendor/marked.umd.js"></script>
-  <script src="/assets/vendor/purify.min.js"></script>
-  <script src="/assets/js/script.js"></script>
-  <script src="/assets/js/markdown-editor.js"></script>
+</header>
+
+<main id="main">
+<header class="bosh">
+  <div class="bosh-matn"><nav class="yol" aria-label="Yo‘l"><a href="/tools">Barcha vositalar</a></nav><h1>Markdown tahriri</h1><p class="gloss"><i>ot</i> Qoralama yozing, yonida tayyor varaqni ko‘ring va .md fayl qilib yuklab oling.</p></div>
+  
+</header>
+<section class="ish markdown-editor-section" aria-label="Markdown tahriri va natijasi">
+  <div class="markdown-editor-toolbar">
+    <label class="markdown-filename" for="markdown-filename">Fayl nomi
+      <input id="markdown-filename" type="text" value="hujjat" maxlength="80" autocomplete="off">
+    </label>
+    <div class="markdown-editor-actions">
+      <button id="clear-markdown" class="tool-button" type="button" disabled>Tozalash</button>
+      <button id="download-markdown" class="tool-primary" type="button" disabled>Markdown faylni yuklab olish</button>
+    </div>
+  </div>
+  <p id="markdown-help" class="markdown-help">Sarlavhalar, ro‘yxatlar, havolalar, kod bloklari, iqtiboslar, GFM jadvallari va boshqa Markdown imkoniyatlari qo‘llanadi.</p>
+
+  <div class="markdown-editor-grid">
+    <section class="markdown-pane" aria-labelledby="markdown-source-title">
+      <div class="markdown-pane-header">
+        <label id="markdown-source-title" for="markdown-source">Markdown matn</label>
+        
+      </div>
+      <p id="markdown-format-help" class="markdown-format-help">Matnni yozing, formatlash uchun so‘z yoki jumlani belgilang va quyidagi tugmani bosing. Belgilanmagan bo‘lsa, namuna kiritilib tanlanadi. Tagiga chizish natijada HTML orqali ko‘rsatiladi.</p>
+      <input id="markdown-open-file" class="markdown-file-input" type="file" accept=".md,.markdown,text/markdown,text/plain" tabindex="-1" aria-hidden="true">
+      <div id="markdown-format-toolbar" class="markdown-format-toolbar" role="toolbar" aria-label="Markdown formatlash tugmalari" aria-describedby="markdown-format-help">
+        <button class="markdown-format-button" type="button" data-md-action="open" aria-label="Markdown faylni ochish" title="Markdown faylni ochish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h7l2 2h9v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 8.5V5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1.5"/></svg></button>
+        <button class="markdown-format-button" type="button" data-md-action="undo" aria-label="Ortga qaytarish" title="Ortga qaytarish" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-2"/></svg></button>
+        <button class="markdown-format-button" type="button" data-md-action="redo" aria-label="Qayta bajarish" title="Qayta bajarish" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9h-9a7 7 0 0 0 0 14h2"/></svg></button>
+        <span class="markdown-toolbar-divider" role="separator" aria-orientation="vertical"></span>
+        <button class="markdown-format-button markdown-format-text" type="button" data-md-action="heading" aria-label="Sarlavha (H2)" title="Sarlavha (H2)">H2</button>
+        <button class="markdown-format-button markdown-format-text is-bold" type="button" data-md-action="bold" aria-label="Qalin (Ctrl+B)" title="Qalin (Ctrl+B)">B</button>
+        <button class="markdown-format-button markdown-format-text is-italic" type="button" data-md-action="italic" aria-label="Kursiv (Ctrl+I)" title="Kursiv (Ctrl+I)">I</button>
+        <button class="markdown-format-button markdown-format-text is-underline" type="button" data-md-action="underline" aria-label="Tagiga chizish (Ctrl+U)" title="Tagiga chizish (Ctrl+U)">U</button>
+        <button class="markdown-format-button markdown-format-text is-strike" type="button" data-md-action="strike" aria-label="Ustidan chizish" title="Ustidan chizish">S</button>
+        <span class="markdown-toolbar-divider" role="separator" aria-orientation="vertical"></span>
+        <button class="markdown-format-button markdown-format-text" type="button" data-md-action="ul" aria-label="Belgili ro‘yxat" title="Belgili ro‘yxat">☷</button>
+        <button class="markdown-format-button markdown-format-text" type="button" data-md-action="ol" aria-label="Raqamli ro‘yxat" title="Raqamli ro‘yxat">1.</button>
+        <button class="markdown-format-button" type="button" data-md-action="task" aria-label="Vazifalar ro‘yxati" title="Vazifalar ro‘yxati"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1 1 2-2m-3 7 1 1 2-2m-3 7 1 1 2-2"/></svg></button>
+        <button class="markdown-format-button markdown-format-text" type="button" data-md-action="quote" aria-label="Iqtibos" title="Iqtibos">❞</button>
+        <span class="markdown-toolbar-divider" role="separator" aria-orientation="vertical"></span>
+        <button class="markdown-format-button markdown-format-text is-code" type="button" data-md-action="inline-code" aria-label="Qator ichidagi kod" title="Qator ichidagi kod">&lt;/&gt;</button>
+        <button class="markdown-format-button" type="button" data-md-action="code-block" aria-label="Kod bloki" title="Kod bloki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/></svg></button>
+        <button class="markdown-format-button" type="button" data-md-action="link" aria-label="Havola qo‘shish" title="Havola qo‘shish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72"/></svg></button>
+        <button class="markdown-format-button" type="button" data-md-action="image" aria-label="Rasm qo‘shish" title="Rasm qo‘shish"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></button>
+        <button class="markdown-format-button" type="button" data-md-action="table" aria-label="Jadval qo‘shish" title="Jadval qo‘shish"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg></button>
+        <button class="markdown-format-button markdown-format-text" type="button" data-md-action="rule" aria-label="Ajratuvchi chiziq" title="Ajratuvchi chiziq">—</button>
+      </div>
+      <textarea id="markdown-source" class="markdown-source" spellcheck="false" aria-describedby="markdown-help markdown-format-help"></textarea>
+    </section>
+    <section class="markdown-pane" aria-labelledby="markdown-preview-title">
+      <div class="markdown-pane-header">
+        <h2 id="markdown-preview-title">Tayyor varaq</h2>
+        
+      </div>
+      <article id="markdown-preview" class="markdown-preview" aria-label="Markdown natijasi">
+        <p class="markdown-empty">Markdown yozishni boshlang — natija shu yerda ko‘rinadi.</p>
+      </article>
+    </section>
+  </div>
+  <p id="markdown-status" class="markdown-status" role="status" aria-live="polite"></p>
+</section>
+</main>
+
+<footer class="end">
+  <a class="keyingi" href="/tools/password-generator"><span>Keyingi vosita</span><b class="big">Kuchli parol generatori</b></a>
+  <div class="fine"><span>© 2027 Diyorbek Sultanov</span><a href="#top">Yuqoriga</a></div>
+  <canvas id="chet" aria-hidden="true"></canvas>
+</footer>
+<script src="/assets/vendor/marked.umd.js"></script>
+<script src="/assets/vendor/purify.min.js"></script>
+<script src="/assets/js/markdown-editor.js"></script>
+<script src="/assets/js/sahifa.js?v=1"></script>
 </body>
 </html>
