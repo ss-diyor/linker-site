@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diyorbek Sultanov</title>
 <meta name="description" content="Diyorbek Sultanovning shaxsiy sayti: hozir nima o‘qiyotgani, nima yasayotgani va nima yig‘ayotgani.">
-<meta name="robots" content="noindex">
+<meta name="author" content="Diyorbek Sultanov">
+<link rel="canonical" href="https://diyorsultanov.uz/">
+<meta property="og:title" content="Diyorbek Sultanov">
+<meta property="og:description" content="shunchaki qiziqishdan.">
+<meta property="og:url" content="https://diyorsultanov.uz/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://diyorsultanov.uz/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f7fc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#13153b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -230,6 +237,14 @@ dialog::backdrop { background: rgb(12 13 40 / .55); overflow: hidden; overscroll
 /* juda tor ekranda mavzu tugmasi menyu ichida qoladi */
 @media (max-width: 359px) { #themeBtn { display: none; } }
 </style>
+<script defer src="/assets/vendor/supabase.js"></script>
+<script defer src="/assets/js/supabase-config.js"></script>
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-1tvT8A7vmmUUFXAZjVNJw.js"></script>
+<script>
+window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+plausible.init()
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Asosiy kontentga o‘tish</a>
@@ -251,12 +266,12 @@ dialog::backdrop { background: rgb(12 13 40 / .55); overflow: hidden; overscroll
 <header class="top" id="top">
   <a class="home" href="#top">Diyorbek Sultanov</a>
   <nav class="links" aria-label="Asosiy menyu">
-    <a href="https://diyorsultanov.uz/about">O‘zim haqimda</a>
-    <a href="https://diyorsultanov.uz/now">Hozirda</a>
-    <a href="https://diyorsultanov.uz/tools">Vositalar</a>
-    <a href="https://diyorsultanov.uz/words/">Words</a>
-    <a href="https://diyorsultanov.uz/playlist">Playlist</a>
-    <a href="https://diyorsultanov.uz/chat">Chat</a>
+    <a href="/about">O‘zim haqimda</a>
+    <a href="/now">Hozirda</a>
+    <a href="/tools">Vositalar</a>
+    <a href="/words/">Words</a>
+    <a href="/playlist">Playlist</a>
+    <a href="/chat">Chat</a>
   </nav>
   <div class="acts">
     <button class="act" type="button" id="openSearch" aria-haspopup="dialog">
@@ -277,17 +292,17 @@ dialog::backdrop { background: rgb(12 13 40 / .55); overflow: hidden; overscroll
         <p class="gloss"><i>atoqli ot</i> Ko‘pchilik meni shunchaki Diyor deydi. Bu yerda o‘qiyotgan, yasayotgan va yig‘ayotgan narsalarim turadi. Hammasi shunchaki qiziqishdan.</p>
       </div>
       <nav class="senses" id="senses" aria-label="Sahifalar">
-        <a href="https://diyorsultanov.uz/about"><b>O‘zim haqimda</b><span>CSPU, ingliz tili, Class of ’30</span></a>
-        <a href="https://diyorsultanov.uz/now"><b>Hozirda</b><span>o‘qiyotgan va ko‘rayotganlarim</span></a>
-        <a href="https://diyorsultanov.uz/tools"><b>Vositalar</b><span>parol, QR kod, so‘z sanagich, Markdown</span></a>
-        <a href="https://diyorsultanov.uz/words/"><b>Words</b><span>inglizcha so‘zlardan shaxsiy lug‘at</span></a>
-        <a href="https://diyorsultanov.uz/playlist"><b>Playlist</b><span>yoqtirgan musiqalarim va havolalari</span></a>
-        <a href="https://diyorsultanov.uz/chat"><b>Chat</b><span>hamjamiyat chati, anonim yozsa bo‘ladi</span></a>
+        <a href="/about"><b>O‘zim haqimda</b><span>CSPU, ingliz tili, Class of ’30</span></a>
+        <a href="/now"><b>Hozirda</b><span>o‘qiyotgan va ko‘rayotganlarim</span></a>
+        <a href="/tools"><b>Vositalar</b><span>parol, QR kod, so‘z sanagich, Markdown</span></a>
+        <a href="/words/"><b>Words</b><span>inglizcha so‘zlardan shaxsiy lug‘at</span></a>
+        <a href="/playlist"><b>Playlist</b><span>yoqtirgan musiqalarim va havolalari</span></a>
+        <a href="/chat"><b>Chat</b><span>hamjamiyat chati, anonim yozsa bo‘ladi</span></a>
       </nav>
     </div>
     <div class="cloth">
       <button type="button" id="weave" aria-label="Mato naqshini almashtirish"><canvas id="cloth"></canvas></button>
-      <div class="label" id="label" role="timer" aria-live="off"><p id="cdText">2027-yilgacha</p><strong id="cdNum"></strong></div>
+      <div class="label" id="label" role="timer" aria-live="off" hidden><p id="cdText"></p><strong id="cdNum"></strong></div>
     </div>
   </section>
 
@@ -332,9 +347,7 @@ dialog::backdrop { background: rgb(12 13 40 / .55); overflow: hidden; overscroll
 
 <script>
 /* ═════════ Ma’lumotlar ═════════
-   Demo uchun 2026-12-31 holatidagi nusxa. Saytda bular Supabase’dan keladi (updates, countdown_ribbon). */
-const SITE = 'https://diyorsultanov.uz';
-let COUNTDOWN = { text: '2027-yilgacha', done: 'Yangi yil muborak!', doneBig: '2027', ends: '2027-01-01T00:00:00+05:00' };
+   POSTS — zaxira nusxa: Supabase javob bermasa ko‘rinadi, javob kelgach bazadagi yozuvlar bilan almashadi. */
 const NETS = [
   ['Telegram', 'telegram', 'https://t.me/diyorsultanov', '@diyorsultanov'],
   ['GitHub', 'github', 'https://github.com/ss-diyor', 'ss-diyor'],
@@ -383,34 +396,35 @@ function renderFeed(all) {
       <article class="post"><time datetime="${p.d}" aria-label="${+p.d.slice(8)} ${MONTHS[m - 1].toLowerCase()}">${+p.d.slice(8)}</time>
       <h4>${p.u ? `<a href="${esc(p.u)}" ${ext}>${esc(p.t)}</a>` : esc(p.t)}</h4>${p.s ? `<small>${esc(p.s)}</small>` : ''}
       <p>${esc(p.p)}</p></article>`).join('')}</div></div>`;
-  }).join('');
+  }).join('') || '<p>Hozircha bu yerda hech narsa yo‘q.</p>';
+  $('#more').hidden = POSTS.length <= FIRST;
   $('#more').textContent = all ? 'Kamroq ko‘rsatish' : `Yana ${POSTS.length - FIRST} ta yozuvni ko‘rsatish`;
   $('#more').setAttribute('aria-expanded', all);
 }
 let feedOpen = false;
 renderFeed(false);
-$('#more').hidden = POSTS.length <= FIRST;
 $('#more').addEventListener('click', () => {
   feedOpen = !feedOpen;
   renderFeed(feedOpen);
   if (!feedOpen) $('#more').scrollIntoView({ block: 'center', behavior: 'instant' });
 });
 
-/* ═════════ Sanoq ═════════ */
-(function countdown() {
-  const end = Date.parse(COUNTDOWN.ends);
-  const two = n => String(n).padStart(2, '0');
-  let timer;
+/* ═════════ Sanoq ═════════
+   Yorliq faqat admin panelda e’lon qilingan va muddati o‘tmagan sanoq bo‘lsa ko‘rinadi. */
+let cdTimer;
+function showCountdown(row) {
+  clearInterval(cdTimer);
+  const end = Date.parse(row?.ends_at), two = n => String(n).padStart(2, '0');
   function tick() {
     const s = Math.floor((end - Date.now()) / 1000);
-    if (s <= 0) { $('#cdText').textContent = COUNTDOWN.done; $('#cdNum').textContent = COUNTDOWN.doneBig; clearInterval(timer); return; }
+    if (!(s > 0)) { $('#label').hidden = true; clearInterval(cdTimer); return; }
     const d = Math.floor(s / 86400);
-    $('#cdText').textContent = COUNTDOWN.text;
     $('#cdNum').textContent = `${d ? d + ' kun ' : ''}${two(Math.floor(s % 86400 / 3600))}:${two(Math.floor(s % 3600 / 60))}:${two(s % 60)}`;
+    $('#label').hidden = false;
   }
-  timer = setInterval(tick, 1000); tick();
-  window.refreshCountdown = () => { clearInterval(timer); timer = setInterval(tick, 1000); tick(); };
-})();
+  $('#cdText').textContent = row?.message || row?.badge || '';
+  cdTimer = setInterval(tick, 1000); tick();
+}
 
 /* ═════════ Atlas mato ═════════
    Har bir ustun bitta ip. Naqsh ipga bo‘yalgan, iplar esa bir-biriga nisbatan biroz siljigan:
@@ -678,8 +692,8 @@ $('#copy').addEventListener('click', copyMail);
 /* ═════════ Qidiruv ═════════ */
 (function search() {
   const dlg = $('#dlg'), q = $('#q'), list = $('#list');
-  const ITEMS = [
-    ...[['O‘zim haqimda', '/about', 'talaba, ta’lim, ko‘nikmalar'], ['Hozirda', '/now', 'kitoblar va kinolar'], ['Vositalar', '/tools', 'parol, QR kod, so‘z sanagich, Markdown'], ['Words', '/words/', 'shaxsiy lug‘at'], ['Playlist', '/playlist', 'musiqa'], ['Chat', '/chat', 'hamjamiyat, anonim']].map(([t, u, s]) => ({ g: 'Sahifalar', t, s, u: SITE + u })),
+  const items = () => [                        // har safar joriy POSTS’dan tuziladi
+    ...[['O‘zim haqimda', '/about', 'talaba, ta’lim, ko‘nikmalar'], ['Hozirda', '/now', 'kitoblar va kinolar'], ['Vositalar', '/tools', 'parol, QR kod, so‘z sanagich, Markdown'], ['Words', '/words/', 'shaxsiy lug‘at'], ['Playlist', '/playlist', 'musiqa'], ['Chat', '/chat', 'hamjamiyat, anonim']].map(([t, u, s]) => ({ g: 'Sahifalar', t, s, u })),
     ...NETS.map(([t, , u, s]) => ({ g: 'Ijtimoiy tarmoqlar', t, s, u, x: 1 })),
     ...POSTS.filter(p => p.u).map(p => ({ g: 'Nimadir', t: p.t, s: `${+p.d.slice(8)} ${MONTHS[p.d.slice(5, 7) - 1].toLowerCase()}`, u: p.u, x: 1 })),
     { g: 'Amallar', t: 'Emailni nusxalash', s: '', run: copyMail },
@@ -693,7 +707,7 @@ $('#copy').addEventListener('click', copyMail);
 
   function render() {
     const words = norm(q.value).split(/\s+/).filter(Boolean);
-    shown = ITEMS.filter(i => words.every(w => norm(`${i.t} ${i.s} ${i.g}`).includes(w)));
+    shown = items().filter(i => words.every(w => norm(`${i.t} ${i.s} ${i.g}`).includes(w)));
     sel = 0;
     let g = '', html = '';
     shown.forEach((i, k) => {
@@ -735,40 +749,30 @@ $('#copy').addEventListener('click', copyMail);
 })();
 
 
-/* ═════════ Supabase hydration ═════════
-   Demo fallback yuqorida saqlanadi; jadvallar mavjud bo‘lsa, admin paneldagi
-   e’lonlar, countdown va timeline ma’lumotlari avtomatik ustunlik qiladi. */
-(async function hydrateFromSupabase() {
+/* ═════════ Supabase ═════════
+   Admin paneldagi yozuvlar, sanoq va “Yo‘lim”. Kutubxona <head> ichida defer bilan ulangan, shuning uchun DOMContentLoaded kutiladi. */
+addEventListener('DOMContentLoaded', async () => {
+  if (!window.supabaseConfig || !window.supabase) return;
+  // HTML escape javascript: havolalarni to‘xtatmaydi, shuning uchun faqat http(s) o‘tadi
+  const safeHref = v => { try { const u = new URL(String(v ?? '').trim() || 'about:blank', location.origin); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch { return ''; } };
   try {
-    const src = document.createElement('script');
-    src.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-    await new Promise((resolve, reject) => { src.onload = resolve; src.onerror = reject; document.head.append(src); });
-    const cfg = await fetch('/assets/js/supabase-config.js').then(r => r.text());
-    const configScript = document.createElement('script');
-    configScript.textContent = cfg;
-    document.head.append(configScript);
-    if (!window.supabaseConfig || !window.supabase) return;
     const db = window.supabase.createClient(window.supabaseConfig.url, window.supabaseConfig.publishableKey);
-    const [updatesResult, countdownResult, timelineResult] = await Promise.all([
-      db.from('updates').select('*').eq('is_published', true).order('published_on', { ascending: false }).order('position').order('created_at', { ascending: false }),
-      db.from('countdown_ribbon').select('*').eq('id', 'default').maybeSingle(),
-      db.from('timeline_events').select('*').eq('is_published', true).order('year').order('month', { ascending: true, nullsFirst: true }).order('position').order('created_at')
+    const [posts, count, path] = await Promise.all([
+      db.from('updates').select('title, content, source, external_url, published_on').eq('is_published', true).order('published_on', { ascending: false }).order('position').order('created_at', { ascending: false }),
+      db.from('countdown_ribbon').select('badge, message, ends_at').eq('id', 'default').eq('is_published', true).maybeSingle(),
+      db.from('timeline_events').select('year, month, title, description, is_current').eq('is_published', true).order('year').order('month', { ascending: true, nullsFirst: true }).order('position').order('created_at'),
     ]);
-    if (!updatesResult.error && updatesResult.data?.length) {
-      POSTS = updatesResult.data.map(x => ({ d: x.published_on, t: x.title, p: x.content, u: x.external_url || '', s: x.source || '' }));
-      renderFeed(false);
-      $('#more').hidden = POSTS.length <= FIRST;
+    if (!posts.error) {
+      POSTS = posts.data.map(x => ({ d: x.published_on, t: x.title, p: x.content, u: safeHref(x.external_url), s: x.source || '' }));
+      renderFeed(feedOpen);
     }
-    if (!countdownResult.error && countdownResult.data?.is_published && countdownResult.data.ends_at) {
-      COUNTDOWN = { text: countdownResult.data.message || countdownResult.data.badge || 'Countdown', done: 'Vaqt yakunlandi', doneBig: '0', ends: countdownResult.data.ends_at };
-      window.refreshCountdown?.();
-    }
-    if (!timelineResult.error && timelineResult.data?.length) {
-      const list = $('pathT')?.closest('.path')?.querySelector('ol');
-      if (list) list.innerHTML = timelineResult.data.map(item => `<li${item.is_current ? ' aria-current="step"' : ''}><time datetime="${esc(item.year)}${item.month ? '-' + String(item.month).padStart(2, '0') : ''}">${esc(item.year)}${item.month ? ` <span>${esc(MONTHS[item.month - 1] || '')}</span>` : ''}</time><div><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p></div></li>`).join('');
-    }
-  } catch (error) { console.warn('Supabase hydration skipped:', error); }
-})();
+    if (!count.error) showCountdown(count.data);
+    if (!path.error && path.data.length) $('.path ol').innerHTML = path.data.map(x => {
+      const oy = x.month ? MONTHS[x.month - 1].toLowerCase() : '', izoh = x.is_current ? (oy ? oy + 'dan hozirgacha' : 'hozirgacha') : oy;
+      return `<li${x.is_current ? ' aria-current="step"' : ''}><time datetime="${x.year}${x.month ? '-' + String(x.month).padStart(2, '0') : ''}">${esc(x.year)}${izoh ? ` <span>${izoh}</span>` : ''}</time><div><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p></div></li>`;
+    }).join('');
+  } catch (error) { console.warn('Supabase ma’lumotlari yuklanmadi:', error); }
+});
 </script>
 </body>
 </html>
