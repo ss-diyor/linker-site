@@ -81,7 +81,6 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); }
 .act:hover { border-color: var(--siyoh); }
 .act svg { width: 1.1rem; height: 1.1rem; }
 .act.icon { padding: 0; }
-kbd { font: inherit; font-size: .8rem; color: var(--kul); }
 .only-s { display: none; }
 .i-moon { display: none; }
 :root[data-theme="dark"] .i-sun { display: none; }
@@ -209,7 +208,7 @@ dialog::backdrop { background: rgb(12 13 40 / .55); overflow: hidden; overscroll
 
 /* ── Moslashuv ────────────────────────────── */
 @media (max-width: 1080px) {
-  .links, kbd, .wide { display: none; }
+  .links, .wide { display: none; }
   .only-s { display: inline; }
   .acts { margin-left: auto; }
 }
@@ -265,11 +264,10 @@ dialog::backdrop { background: rgb(12 13 40 / .55); overflow: hidden; overscroll
     <a href="/tools">Vositalar</a>
     <a href="/words/">Words</a>
     <a href="/playlist">Playlist</a>
-    <a href="/chat">Chat</a>
   </nav>
   <div class="acts">
     <button class="act" type="button" id="openSearch" aria-haspopup="dialog">
-      <svg aria-hidden="true"><use href="#i-search"/></svg><span class="wide">Qidirish</span><span class="only-s">Menyu</span><kbd aria-hidden="true">Ctrl K</kbd>
+      <svg aria-hidden="true"><use href="#i-search"/></svg><span class="wide">Qidirish</span><span class="only-s">Menyu</span>
     </button>
     <button class="act icon" type="button" id="themeBtn">
       <svg class="i-sun" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i-moon" aria-hidden="true"><use href="#i-sun"/></svg>
@@ -291,7 +289,6 @@ dialog::backdrop { background: rgb(12 13 40 / .55); overflow: hidden; overscroll
         <a href="/tools"><b>Vositalar</b><span>parol, QR kod, so‘z sanagich, Markdown</span></a>
         <a href="/words/"><b>Words</b><span>inglizcha so‘zlardan shaxsiy lug‘at</span></a>
         <a href="/playlist"><b>Playlist</b><span>yoqtirgan musiqalarim va havolalari</span></a>
-        <a href="/chat"><b>Chat</b><span>hamjamiyat chati, anonim yozsa bo‘ladi</span></a>
       </nav>
     </div>
     <div class="cloth">
@@ -687,7 +684,7 @@ $('#copy').addEventListener('click', copyMail);
 (function search() {
   const dlg = $('#dlg'), q = $('#q'), list = $('#list');
   const items = () => [                        // har safar joriy POSTS’dan tuziladi
-    ...[['O‘zim haqimda', '/about', 'talaba, ta’lim, ko‘nikmalar'], ['Hozirda', '/now', 'kitoblar va kinolar'], ['Vositalar', '/tools', 'parol, QR kod, so‘z sanagich, Markdown'], ['Words', '/words/', 'shaxsiy lug‘at'], ['Playlist', '/playlist', 'musiqa'], ['Chat', '/chat', 'hamjamiyat, anonim']].map(([t, u, s]) => ({ g: 'Sahifalar', t, s, u })),
+    ...[['O‘zim haqimda', '/about', 'talaba, ta’lim, ko‘nikmalar'], ['Hozirda', '/now', 'kitoblar va kinolar'], ['Vositalar', '/tools', 'parol, QR kod, so‘z sanagich, Markdown'], ['Words', '/words/', 'shaxsiy lug‘at'], ['Playlist', '/playlist', 'musiqa']].map(([t, u, s]) => ({ g: 'Sahifalar', t, s, u })),
     ...NETS.map(([t, , u, s]) => ({ g: 'Ijtimoiy tarmoqlar', t, s, u, x: 1 })),
     ...POSTS.filter(p => p.u).map(p => ({ g: 'Nimadir', t: p.t, s: `${+p.d.slice(8)} ${MONTHS[p.d.slice(5, 7) - 1].toLowerCase()}`, u: p.u, x: 1 })),
     { g: 'Amallar', t: 'Emailni nusxalash', s: '', run: copyMail },
