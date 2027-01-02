@@ -17,9 +17,11 @@
   const unread = document.getElementById('chat-unread-count');
   const errorBox = document.getElementById('chat-admin-error');
   const closeConversationButton = document.getElementById('chat-admin-close-conversation');
+  const pane = document.getElementById('suhbat-ikki');
   const closedNote = document.getElementById('chat-admin-closed-note');
 
   let conversations = [];
+  let previews = new Map();
   let current = null;
   let inboxChannel = null;
   let initialized = false;
@@ -32,11 +34,14 @@
     errorBox.hidden = !text;
   };
 
-  const formatTime = (value) => new Intl.DateTimeFormat('uz-UZ', {
-    dateStyle: 'short',
-    timeStyle: 'short',
-  }).format(new Date(value));
-  const statusLabel = (status) => ({ active: 'faol', closed: 'yopilgan', spam: 'spam' })[status] || status;
+  const months = ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek'];
+  const formatTime = (value, short = false) => {
+    const date = new Date(value), clock = `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+    if (date.toDateString() === new Date().toDateString()) return clock;
+    const day = `${date.getDate()}-${months[date.getMonth()]}${Date.now() - date < 300 * 864e5 ? '' : ` ${date.getFullYear()}`}`;
+    return short ? day : `${day}, ${clock}`;
+  };
+  const statusLabel = (status) => ({ active: 'faol', closed: 'yakunlangan', spam: 'spam' })[status] || status;
 
   const renderMessages = (items) => {
     messages.replaceChildren();
@@ -45,7 +50,7 @@
       bubble.className = `chat-bubble ${item.sender_type}`;
       bubble.textContent = item.body;
       const time = document.createElement('small');
-      time.textContent = `${item.sender_type === 'admin' ? 'siz' : 'visitor'} · ${formatTime(item.created_at)}`;
+      time.textContent = `${item.sender_type === 'admin' ? 'Siz, ' : ''}${formatTime(item.created_at)}`;
       bubble.append(time);
       messages.append(bubble);
     });
@@ -54,15 +59,16 @@
 
   const renderSelectedState = () => {
     if (!current) return;
-    selectedId.textContent = current.id.slice(0, 8);
-    selectedStatus.textContent = `Holat: ${statusLabel(current.status)}`;
+    selectedId.textContent = current.id.slice(0, 4).toUpperCase();
+    selectedStatus.textContent = `Suhbat ${statusLabel(current.status)}`;
     const isActive = current.status === 'active';
     selected.dataset.status = current.status;
+    pane.classList.add('tanlangan');
     closeConversationButton.hidden = !isActive;
     form.hidden = !isActive;
     closedNote.hidden = isActive;
     closedNote.textContent = current.status === 'closed'
-      ? 'Bu suhbat yopilgan. Foydalanuvchi yangi suhbat boshlashi mumkin.'
+      ? 'Suhbat yakunlangan. Mehmon yozmoqchi bo‘lsa, yangi suhbat ochadi.'
       : 'Bu suhbat faol emas.';
   };
 
@@ -74,11 +80,12 @@
       .eq('is_read', false);
 
     if (countError) {
-      unread.textContent = '— ta o‘qilmagan';
-      setChatError('O‘qilmagan xabarlar sonini yuklab bo‘lmadi. Supabase chat migration’ini tekshiring.');
+      unread.textContent = '';
+      setChatError('O‘qilmagan xabarlar soni yuklanmadi. Sahifani yangilang.');
       return;
     }
-    unread.textContent = `${count || 0} ta o‘qilmagan`;
+    unread.textContent = count ? `${count} ta o‘qilmagan xabar` : 'Hamma xabar o‘qilgan';
+    document.dispatchEvent(new CustomEvent('admin:unread', { detail: count || 0 }));
   };
 
   const markConversationRead = async (conversationId) => {
@@ -106,17 +113,20 @@
       .order('created_at');
 
     if (queryError) throw queryError;
+    if (current?.id !== selectedConversationId) return;
     renderMessages(data || []);
     renderSelectedState();
     await markConversationRead(selectedConversationId);
+    const preview = previews.get(selectedConversationId);
+    if (preview?.unread) { preview.unread = 0; renderList(); }
   };
 
   const renderList = () => {
     list.replaceChildren();
     if (!conversations.length) {
       const message = document.createElement('p');
-      message.className = 'admin-note';
-      message.textContent = 'Hozircha chat xabarlari yo‘q.';
+      message.className = 'bosh-holat';
+      message.textContent = 'Hali hech kim yozmagan.';
       list.append(message);
       return;
     }
@@ -127,22 +137,54 @@
       button.className = `chat-conversation-item${current?.id === item.id ? ' is-selected' : ''}`;
       button.dataset.status = item.status;
       button.dataset.chatAdminConversation = item.id;
+      const preview = previews.get(item.id);
       const title = document.createElement('strong');
-      title.textContent = `Anonim suhbat · ${statusLabel(item.status)}`;
+      title.textContent = `Mehmon ${item.id.slice(0, 4).toUpperCase()}`;
       const meta = document.createElement('small');
-      meta.textContent = `${formatTime(item.updated_at)} · ${item.id.slice(0, 8)}`;
-      button.append(title, meta);
+      meta.textContent = `${item.status === 'active' ? '' : `${statusLabel(item.status)}, `}${formatTime(preview?.at || item.updated_at, true)}`;
+      const last = document.createElement('span');
+      last.className = 'oxirgi-xabar';
+      const lastText = document.createElement('span');
+      lastText.textContent = preview ? `${preview.mine ? 'Siz: ' : ''}${preview.body}` : 'Hali xabar yo‘q';
+      last.append(lastText);
+      if (current?.id === item.id) button.setAttribute('aria-current', 'true');
+      if (preview?.unread) {
+        const badge = document.createElement('b');
+        badge.textContent = preview.unread;
+        badge.setAttribute('aria-label', `${preview.unread} ta o‘qilmagan`);
+        last.append(badge);
+      }
+      button.append(title, meta, last);
       list.append(button);
     });
   };
 
+  // Ro‘yxatda oxirgi xabar va o‘qilmaganlar soni ko‘rinishi uchun; yuklanmasa, ro‘yxat ularsiz chiqadi
+  const loadPreviews = async () => {
+    const { data, error: previewError } = await client
+      .from('chat_messages')
+      .select('conversation_id, sender_type, body, is_read, created_at')
+      .order('created_at', { ascending: false })
+      .limit(500);
+    if (previewError) return;
+    previews = new Map();
+    (data || []).forEach((item) => {
+      const entry = previews.get(item.conversation_id) || { body: item.body, mine: item.sender_type === 'admin', at: item.created_at, unread: 0 };
+      if (item.sender_type === 'visitor' && !item.is_read) entry.unread += 1;
+      previews.set(item.conversation_id, entry);
+    });
+  };
+
   const load = async () => {
+    const generation = authGeneration;
     const { data, error: queryError } = await client
       .from('chat_conversations')
       .select('*')
       .order('updated_at', { ascending: false });
     if (queryError) throw queryError;
 
+    await loadPreviews();
+    if (generation !== authGeneration) return;   // shu orada hisobdan chiqilgan
     const previousId = current?.id;
     conversations = data || [];
     current = previousId ? conversations.find((item) => item.id === previousId) || null : null;
@@ -167,7 +209,7 @@
       setChatError('');
       await load();
     } catch (loadError) {
-      setChatError('Chatlar yoki xabarlarni yuklab bo‘lmadi. Supabase RLS va migration’larini tekshiring.');
+      setChatError('Suhbatlar yuklanmadi. Internetni tekshirib, sahifani yangilang.');
       console.error('Chat admin load failed:', loadError);
     }
   };
@@ -191,6 +233,7 @@
   const closeConversation = async () => {
     if (!current || current.status !== 'active') return;
     const conversationId = current.id;
+    if (!await window.adminUI.ask({ title: 'Suhbat yakunlansinmi?', text: 'Shu suhbatga boshqa yozib bo‘lmaydi. Xabarlar saqlanib qoladi.', action: 'Yakunlash' })) return;
     closeConversationButton.disabled = true;
     setChatError('');
 
@@ -230,7 +273,7 @@
       })
       .subscribe((state) => {
         if (state === 'CHANNEL_ERROR' || state === 'TIMED_OUT') {
-          setChatError('Chat realtime ulanishida xatolik. Sahifani yangilang yoki inbox’ni qayta oching.');
+          setChatError('Jonli ulanish uzildi, yangi xabarlar o‘zi chiqmaydi. Sahifani yangilang.');
         }
       });
   };
@@ -283,13 +326,15 @@
       inboxChannel = null;
     }
     conversations = [];
+    previews = new Map();
     current = null;
     list.replaceChildren();
     messages.replaceChildren();
     selected.hidden = true;
     empty.hidden = false;
     panel.hidden = true;
-    unread.textContent = '0 ta o‘qilmagan';
+    pane.classList.remove('tanlangan');
+    unread.textContent = '';
     setChatError('');
   };
 
@@ -311,11 +356,14 @@
       return;
     }
     if (target.closest('#chat-admin-close')) {
+      const openedId = current?.id;
       current = null;
       selected.hidden = true;
       empty.hidden = false;
+      pane.classList.remove('tanlangan');
       setChatError('');
       renderList();
+      list.querySelector(`[data-chat-admin-conversation="${openedId}"]`)?.focus();
     }
   });
 
@@ -338,7 +386,7 @@
       input.value = '';
       await refreshInbox();
     } catch (sendError) {
-      setChatError('Reply yuborilmadi. RLS ruxsatlari va internet ulanishini tekshiring.');
+      setChatError('Javob yuborilmadi, matn joyida turibdi. Qayta urinib ko‘ring.');
       console.error('Chat reply failed:', sendError);
     } finally {
       button.disabled = false;
@@ -346,5 +394,6 @@
     }
   });
 
-  void init();
+  // Kirish bu fayl yuklanishidan oldin tugagan bo‘lsa, yuqoridagi hodisa o‘tib ketgan bo‘ladi
+  if (!document.getElementById('dashboard-view').hidden) void init();
 })();
