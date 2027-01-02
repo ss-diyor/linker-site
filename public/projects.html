@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ishlar — Diyorbek Sultanov</title>
+<meta name="description" content="Diyorbek Sultanov yasagan saytlar va botlar: CSPU Finals, dars jadvali generatori, Havolalar va boshqalar.">
+<meta name="author" content="Diyorbek Sultanov">
+<link rel="canonical" href="https://diyorsultanov.uz/projects">
+<meta name="theme-color" content="#f6f7fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13153b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<script>try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wdth,wght@0,75..125,300..900;1,75..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/sahifa.css?v=1">
+<link rel="stylesheet" href="/assets/css/ishlar.css?v=1">
+</head>
+<body id="top" class="works-page">
+<a class="skip" href="#main">Asosiy kontentga o‘tish</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m21 21-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="home" href="/">Diyorbek Sultanov</a>
+  <nav class="links" aria-label="Asosiy menyu">
+    <a href="/about">O‘zim haqimda</a>
+    <a href="/projects" aria-current="page">Ishlar</a>
+    <a href="/now">Hozirda</a>
+    <a href="/tools">Vositalar</a>
+    <a href="/words/">Words</a>
+    <a href="/playlist">Playlist</a>
+  </nav>
+  <div class="acts">
+    <button class="act" type="button" id="openSearch" aria-haspopup="dialog">
+      <svg aria-hidden="true"><use href="#i-search"/></svg><span class="wide">Qidirish</span><span class="only-s">Menyu</span>
+    </button>
+    <button class="act icon" type="button" id="themeBtn">
+      <svg class="i-sun" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i-moon" aria-hidden="true"><use href="#i-sun"/></svg>
+      <span class="vh i-sun">Qorong‘i ko‘rinishga o‘tish</span><span class="vh i-moon">Yorug‘ ko‘rinishga o‘tish</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<header class="bosh">
+  <div class="bosh-matn"><h1>Ishlar</h1><p class="gloss"><i>ot, ko‘plik</i> Yasagan saytlarim va ikkita bot. Ko‘pi universitetdagi kundalik ehtiyojdan chiqqan. Ustiga bossangiz, o‘zi ochiladi.</p></div>
+</header>
+<div class="loyihalar">
+<article class="loyiha l-cspu">
+  <div class="loyiha-matn">
+    <h2><a href="https://cspu.diyorsultanov.uz/" target="_blank" rel="noopener">CSPU Finals</a></h2>
+    <div class="loyiha-izoh">
+      <p class="gloss"><i>platforma, 2026-yil dekabr</i> Guruh imtihonlari uchun. Talaba o‘qituvchi bergan bir martalik kod bilan kiradi, natija shu zahoti hisoblanadi. Ochiq mashq testlari, jonli viktorina va QR kodli sertifikatlar ham bor.</p>
+      <p class="yasalgan">React, Supabase va Vercel’da ishlaydi.</p>
+      <p class="manzil" aria-hidden="true">cspu.diyorsultanov.uz</p>
+    </div>
+  </div>
+  <div class="ekran"><img src="/assets/img/ishlar/cspu.webp" width="1280" height="1284" alt="CSPU Finals bosh sahifasi: “Akademik testlar va jonli auditoriya — bitta tizimda” sarlavhasi va bo‘limlar xaritasi" class="suriladi" fetchpriority="high" decoding="async"></div>
+</article>
+<article class="loyiha l-jadval">
+  <div class="loyiha-matn">
+    <h2><a href="https://ss-diyor.github.io/university-lesson-schedule-generator/" target="_blank" rel="noopener">Dars jadvali generatori</a></h2>
+    <div class="loyiha-izoh">
+      <p class="gloss"><i>vosita, 2026-yil oktabr</i> Universitet dars jadvalini katakma-katak to‘ldirasiz va tayyor rasm qilib yuklab olasiz. O‘zbekcha va ruscha ishlaydi.</p>
+      <p class="yasalgan">HTML, JavaScript va html2canvas.</p>
+      <p class="manzil" aria-hidden="true">ss-diyor.github.io</p>
+    </div>
+  </div>
+  <div class="ekran"><img src="/assets/img/ishlar/jadval.webp" width="1920" height="1171" alt="Generatorda to‘ldirilgan namuna: besh kunlik dars jadvali" loading="lazy" decoding="async"></div>
+</article>
+<article class="loyiha l-finals">
+  <div class="loyiha-matn">
+    <h2><a href="https://ss-diyor.github.io/finals/" target="_blank" rel="noopener">Yakuniy nazorat</a></h2>
+    <div class="loyiha-izoh">
+      <p class="gloss"><i>testlar to‘plami, 2026-yil dekabr</i> Birinchi semestrning beshta fanidan 1171 ta savol bir joyda. Fanni tanlab mashq qilasiz, eng yaxshi natijangiz qurilmangizda saqlanib turadi.</p>
+      <p class="yasalgan">HTML va JavaScript, GitHub Pages’da turadi.</p>
+      <p class="manzil" aria-hidden="true">ss-diyor.github.io/finals</p>
+    </div>
+  </div>
+  <div class="ekran"><img src="/assets/img/ishlar/finals.webp" width="1740" height="1290" alt="Yakuniy nazorat sahifasi: beshta fan, har birida savollar soni va “Testga o‘tish” tugmasi" loading="lazy" decoding="async"></div>
+</article>
+<article class="loyiha l-havola">
+  <div class="loyiha-matn">
+    <h2><a href="https://links.diyorsultanov.uz/" target="_blank" rel="noopener">Havolalar</a></h2>
+    <div class="loyiha-izoh">
+      <p class="gloss"><i>sayt, 2026-yil noyabr</i> Test, loyiha va boshqa kerakli manzillar bitta sahifada. Qidirsa ham, bo‘lim bo‘yicha saralasa ham bo‘ladi.</p>
+      <p class="yasalgan">Kutubxonasiz, bitta HTML fayl.</p>
+      <p class="manzil" aria-hidden="true">links.diyorsultanov.uz</p>
+    </div>
+  </div>
+  <div class="telefon"><img src="/assets/img/ishlar/havolalar.webp" width="700" height="2064" alt="Havolalar saytining telefondagi ko‘rinishi: qidiruv, bo‘limlar va fanlar ro‘yxati" loading="lazy" decoding="async"></div>
+</article>
+<div class="juft">
+<article class="loyiha l-bot">
+  <div class="loyiha-matn">
+    <h2><a href="https://t.me/cspuanonymousbot" target="_blank" rel="noopener">CSPU Anonymous Bot</a></h2>
+    <div class="loyiha-izoh">
+      <p class="gloss"><i>Telegram bot, 2026-yil oktabr</i> @cspuanonymous’ga ismingizni ko‘rsatmasdan xabar yuborish uchun.</p>
+      <p class="yasalgan">Telegram Serverless’ni sinab ko‘rish uchun yasalgan.</p>
+      <p class="manzil" aria-hidden="true">t.me/cspuanonymousbot</p>
+    </div>
+  </div>
+  <div class="yozishma" aria-hidden="true"><p class="men">/start</p><img src="/assets/img/ishlar/cspu-bot.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><div class="u-guruh"><p class="u"><b>CSPU Anonymous</b><span>Anonim xabar yuborish uchun tugmani bosing.</span></p><p class="tugma">✍️ Anonim xabar yuborish</p><p class="tugma">ℹ️ Qoidalar va maxfiylik</p></div></div>
+</article>
+<article class="loyiha l-sd">
+  <div class="loyiha-matn">
+    <h2><a href="https://t.me/dsanonymous_ai" target="_blank" rel="noopener">sd-anon</a></h2>
+    <div class="loyiha-izoh">
+      <p class="gloss"><i>Telegram bot, 2026-yil iyul</i> Menga savol, fikr yoki xabar yozish uchun. Javobim ham shu yerga keladi, ungacha bot tarix yoki san’atdan bitta ma’lumot aytib turadi.</p>
+      <p class="yasalgan">Avval Python’da edi, dekabrda Telegram Serverless’ga ko‘chirdim.</p>
+      <p class="manzil" aria-hidden="true">t.me/dsanonymous_ai</p>
+    </div>
+  </div>
+  <div class="yozishma" aria-hidden="true"><p class="men">Salom, bitta savolim bor edi</p><img src="/assets/img/ishlar/sd-anon.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><p class="u">Xabaringiz yuborildi, tez orada javob kelib qoladi)<span><b>Javob kelguncha:</b> “Algoritm” so‘zi buyuk olim Al-Xorazmiy ismining lotincha “Algoritmi” shaklidan kelib chiqqan.</span></p></div>
+</article>
+</div>
+<article class="loyiha l-sayt">
+  <div class="loyiha-matn">
+    <h2><a href="/">diyorsultanov.uz</a></h2>
+    <div class="loyiha-izoh">
+      <p class="gloss"><i>sayt, yangi ko‘rinishi 2027-yil yanvar</i> Siz hozir shu yerdasiz. Kitob, trek va so‘zlarni o‘zimning admin panelimdan yangilab turaman. Chiziqni suring: yorug‘ va qorong‘i ko‘rinishi bor.</p>
+      <p class="yasalgan">HTML, CSS, JavaScript, Supabase va Cloudflare.</p>
+      <p class="manzil" aria-hidden="true"></p>
+    </div>
+  </div>
+  <div class="qiyos"><img src="/assets/img/ishlar/sayt-yorug.webp" width="1500" height="938" alt="Saytning bosh sahifasi, yorug‘ ko‘rinish" loading="lazy" decoding="async"><img src="/assets/img/ishlar/sayt-qorongi.webp" width="1500" height="938" alt="Saytning bosh sahifasi, qorong‘i ko‘rinish" loading="lazy" decoding="async"><input type="range" min="0" max="100" value="50" aria-label="Yorug‘ va qorong‘i ko‘rinish orasidagi chiziq" oninput="this.parentNode.style.setProperty('--x', this.value + '%')"><span class="chiziq" aria-hidden="true"></span></div>
+</article>
+</div>
+<section class="sec mayda"><p>Mayda ishlar uchun to‘rtta vosita ham bor: parol generatori, QR kod, so‘z sanagich va Markdown tahriri. Ular <a href="/tools">Vositalar</a> sahifasida.</p></section>
+</main>
+
+<footer class="end">
+  <a class="keyingi" href="/now"><span>Keyingi sahifa</span><b class="big">Hozirda</b></a>
+  <div class="fine"><span>© 2027 Diyorbek Sultanov</span><a href="#top">Yuqoriga</a></div>
+  <canvas id="chet" aria-hidden="true"></canvas>
+</footer>
+<script src="/assets/js/sahifa.js?v=1"></script>
+</body>
+</html>

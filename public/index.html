@@ -269,6 +269,7 @@ dialog::backdrop { background: rgb(12 13 40 / .55); overflow: hidden; overscroll
   <a class="home" href="#top">Diyorbek Sultanov</a>
   <nav class="links" aria-label="Asosiy menyu">
     <a href="/about">O‘zim haqimda</a>
+    <a href="/projects">Ishlar</a>
     <a href="/now">Hozirda</a>
     <a href="/tools">Vositalar</a>
     <a href="/words/">Words</a>
@@ -294,6 +295,7 @@ dialog::backdrop { background: rgb(12 13 40 / .55); overflow: hidden; overscroll
       </div>
       <nav class="senses" id="senses" aria-label="Sahifalar">
         <a href="/about"><b>O‘zim haqimda</b><span>CSPU, ingliz tili, Class of ’30</span></a>
+        <a href="/projects"><b>Ishlar</b><span>yasagan saytlarim va botlarim</span></a>
         <a href="/now"><b>Hozirda</b><span>o‘qiyotgan va ko‘rayotganlarim</span></a>
         <a href="/tools"><b>Vositalar</b><span>parol, QR kod, so‘z sanagich, Markdown</span></a>
         <a href="/words/"><b>Words</b><span>inglizcha so‘zlardan shaxsiy lug‘at</span></a>
@@ -618,15 +620,15 @@ function qoraKoshin(px) {
   const band = (v, stops) => { for (const [lim, c] of stops) if (v < lim) return c; return 0; };
   const MOTIFS = [
     { plitka: qoraKoshin, h: 1, en: 380 },
-    ANOR, GIRIH, LOLA, YULDUZ,
     { ways: ['osmon', 'siyoh', 'paxta', 'anor', 'zafar'], h: 1.25, f(x, y) {         // yuzma-yuz oylar
         const o = Math.hypot(x - .5, y), i = Math.hypot(x - .3, y);
         if (o < .42 && i > .34) return 1; if (i < .13) return 3; if (i < .2) return 4;
         const d = Math.abs(x - .5) + Math.abs(y);
         return d > .98 && d < 1.12 ? 2 : d >= 1.12 && d < 1.26 ? 3 : 0; } },
+    ANOR, GIRIH, LOLA, YULDUZ,
   ];
 
-  const IP = ['light-dark(#0c6a2c, #4cc47e)', 'light-dark(#a3152b, #ff8095)', 'light-dark(#0c7f92, #3cc3d1)', 'light-dark(#14776c, #45bfae)', 'light-dark(#b97a00, #f0b243)', 'light-dark(#2f7fc2, #4fa3e8)'];
+  const IP = ['light-dark(#0c6a2c, #4cc47e)', 'light-dark(#2f7fc2, #4fa3e8)', 'light-dark(#a3152b, #ff8095)', 'light-dark(#0c7f92, #3cc3d1)', 'light-dark(#14776c, #45bfae)', 'light-dark(#b97a00, #f0b243)'];
 
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -920,7 +922,7 @@ $('#copy').addEventListener('click', copyMail);
 (function search() {
   const dlg = $('#dlg'), q = $('#q'), list = $('#list');
   const items = () => [                        // har safar joriy POSTS’dan tuziladi
-    ...[['O‘zim haqimda', '/about', 'talaba, ta’lim, ko‘nikmalar'], ['Hozirda', '/now', 'kitoblar va kinolar'], ['Vositalar', '/tools', 'parol, QR kod, so‘z sanagich, Markdown'], ['Words', '/words/', 'shaxsiy lug‘at'], ['Playlist', '/playlist', 'musiqa']].map(([t, u, s]) => ({ g: 'Sahifalar', t, s, u })),
+    ...[['O‘zim haqimda', '/about', 'talaba, ta’lim, ko‘nikmalar'], ['Ishlar', '/projects', 'saytlar va botlar'], ['Hozirda', '/now', 'kitoblar va kinolar'], ['Vositalar', '/tools', 'parol, QR kod, so‘z sanagich, Markdown'], ['Words', '/words/', 'shaxsiy lug‘at'], ['Playlist', '/playlist', 'musiqa']].map(([t, u, s]) => ({ g: 'Sahifalar', t, s, u })),
     ...NETS.map(([t, , u, s]) => ({ g: 'Ijtimoiy tarmoqlar', t, s, u, x: 1 })),
     ...POSTS.filter(p => p.u).map(p => ({ g: 'Nimadir', t: p.t, s: `${+p.d.slice(8)} ${MONTHS[p.d.slice(5, 7) - 1].toLowerCase()}`, u: p.u, x: 1 })),
     { g: 'Amallar', t: 'Emailni nusxalash', s: '', run: copyMail },
