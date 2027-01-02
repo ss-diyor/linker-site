@@ -1,28 +1,70 @@
 <!doctype html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Diyorbek Sultanov bilan anonim suhbat."><meta name="theme-color" content="#05061a"><meta name="robots" content="noindex">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="description" content="Diyorbek Sultanov saytidagi ochiq kanallar va Diyorbek bilan shaxsiy suhbat."><meta name="theme-color" content="#1e1f22"><meta name="robots" content="noindex">
 <title>Chat — Diyorbek Sultanov</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg"><link rel="stylesheet" href="/assets/css/styles.css"><link rel="stylesheet" href="/assets/css/chat.css?v=community-chat-3">
-<script>(()=>{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='light'?'light':'dark';})();</script>
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="preload" href="/assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/chat.css?v=kanallar-1">
+<script>(()=>{let t;try{t=localStorage.getItem('theme')}catch{}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')})()</script>
 </head>
-<body class="minimal-home chat-page">
-<a class="skip-link" href="#main">Asosiy kontentga o‘tish</a>
-<div class="minimal-page">
-<main id="main" class="chat-main chat-workspace">
-<aside class="community-sidebar" aria-label="Chat serverlari"><div id="community-server-rail" class="community-server-rail"></div></aside>
-<section class="community-main" aria-label="Ommaviy chat serverlari">
-<header class="community-topbar"><div><p class="community-kicker">HAMJAMIYAT CHAT</p><h1 id="community-server-title">Server tanlang</h1><p id="community-server-description" class="community-description">Suhbatlashish uchun serverlardan birini tanlang.</p></div><div class="community-topbar-actions"><button class="theme-toggle" type="button" aria-label="Light themega o'tish" aria-pressed="false"><span class="theme-toggle-label">light</span></button><a class="community-back" href="/">Bosh sahifa</a></div></header>
-<div class="community-layout">
-<aside class="community-channel-panel" id="community-servers"><div class="community-panel-title"><span>SERVERLAR</span><span id="community-server-count">0</span></div><div id="community-server-list" class="community-server-list"></div><p id="community-server-empty" class="community-empty" hidden>Hozircha ochiq server yo‘q.</p></aside>
-<section class="community-room" aria-label="Server xabarlari"><div id="community-room-empty" class="community-room-empty"><span class="community-empty-icon">#</span><h2>Serverni tanlang</h2><p>Chapdagi ro‘yxatdan suhbatga qo‘shiling.</p></div><div id="community-room-content" class="community-room-content" hidden><div class="community-room-heading"><span class="community-hash">#</span><div><strong id="community-room-name"></strong><small id="community-room-meta">Ommaviy suhbat</small></div><span id="community-lock-state" class="community-lock-state" hidden>Yozish yopiq</span></div><div id="community-messages" class="community-messages" role="log" aria-live="polite" aria-label="Server xabarlari"></div><div id="community-turnstile" class="community-turnstile" hidden></div><form id="community-form" class="community-form"><label class="sr-only" for="community-input">Serverga xabar yozing</label><textarea id="community-input" rows="1" maxlength="2000" required placeholder="Xabar yozing..."></textarea><button id="community-send" type="submit" aria-label="Xabar yuborish">↑</button></form></div></section>
-</div><p id="community-error" class="chat-error" role="alert" hidden></p>
-<details class="private-chat-disclosure"><summary>Admin bilan shaxsiy chat</summary><section class="chat-shell" aria-label="Admin bilan shaxsiy anonim chat">
-<div id="chat-start" class="chat-start"><div id="chat-start-greeting" class="chat-bubble admin" aria-live="polite">Assalomu alaykum.</div><div id="chat-turnstile" class="chat-turnstile" hidden></div><button id="chat-start-button" class="chat-submit" type="button">Start</button></div>
-<div id="chat-thread" class="chat-thread" hidden><div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-label="Chat xabarlari"></div><form id="chat-form" class="chat-form"><label class="sr-only" for="chat-input">Xabaringiz</label><textarea id="chat-input" rows="1" maxlength="2000" required placeholder="Xabar yozing"></textarea><button class="chat-send" type="submit" aria-label="Xabar yuborish">↑</button></form></div>
-<p id="chat-error" class="chat-error" role="alert" hidden></p></section></details>
-</section>
-</main></div>
-<script src="/assets/vendor/supabase.js"></script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script><script src="/assets/js/supabase-config.js"></script><script src="/assets/js/script.js"></script><script src="/assets/js/chat.js?v=chat-resume-1"></script><script src="/assets/js/chat-servers.js?v=community-chat-3"></script>
+<body>
+<svg hidden>
+  <symbol id="b-uy" viewBox="0 0 24 24"><path d="M12 2.6 2 11.2l1.3 1.5L5 11.3V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1v-8.7l1.7 1.4 1.3-1.5Z"/></symbol>
+  <symbol id="b-xat" viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.6c0 2.6 1.4 5 3.6 6.5-.1 1-.5 2.1-1.3 3-.2.3 0 .7.4.6 2-.3 3.6-1.1 4.7-1.9.8.2 1.7.3 2.6.3 5.5 0 10-3.8 10-8.5S17.5 3 12 3Z"/></symbol>
+  <symbol id="b-panjara" viewBox="0 0 24 24"><path d="M10.99 3.16A1 1 0 1 0 9 2.84L8.15 8H4a1 1 0 0 0 0 2h3.82l-.67 4H3a1 1 0 1 0 0 2h3.82l-.8 4.84a1 1 0 0 0 1.97.32L8.85 16h4.97l-.8 4.84a1 1 0 0 0 1.97.32l.86-5.16H20a1 1 0 1 0 0-2h-3.82l.67-4H21a1 1 0 1 0 0-2h-3.82l.8-4.84a1 1 0 1 0-1.97-.32L15.15 8h-4.97l.8-4.84ZM14.15 14l.67-4H9.85l-.67 4h4.97Z"/></symbol>
+  <symbol id="b-qulf" viewBox="0 0 24 24"><path d="M7 9V7a5 5 0 0 1 10 0v2h.5A1.5 1.5 0 0 1 19 10.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-9A1.5 1.5 0 0 1 6.5 9H7Zm2 0h6V7a3 3 0 0 0-6 0v2Z"/></symbol>
+  <symbol id="b-odam" viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="4.3"/><path d="M12 14c-4.6 0-8 2.5-8 6v1h16v-1c0-3.5-3.4-6-8-6Z"/></symbol>
+  <symbol id="b-odamlar" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M9 13.5c-4 0-7 2.2-7 5.5v1h14v-1c0-3.3-3-5.5-7-5.5ZM15.5 4.2a4 4 0 0 1 0 7.6 6 6 0 0 0 0-7.6ZM17 13.8c3 .5 5 2.4 5 5.2v1h-4v-1c0-2-.4-3.8-1-5.2Z"/></symbol>
+  <symbol id="b-toj" viewBox="0 0 24 24"><path d="m3 7 4.5 4L12 4l4.5 7L21 7l-1.7 10H4.7L3 7Zm2 12h14v2H5v-2Z"/></symbol>
+  <symbol id="b-oy" viewBox="0 0 24 24"><path d="M20.5 14.3A8.7 8.7 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8Z"/></symbol>
+  <symbol id="b-quyosh" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M11 1.5h2V5h-2zM11 19h2v3.5h-2zM1.5 11H5v2H1.5zM19 11h3.5v2H19zM4 5.4 5.4 4l2.5 2.5-1.4 1.4zM16.1 17.5l1.4-1.4L20 18.6 18.6 20zM4 18.6l2.5-2.5 1.4 1.4L5.4 20zM16.1 6.5 18.6 4 20 5.4l-2.5 2.5z"/></symbol>
+  <symbol id="b-kulgi" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM8.5 11.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm7 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM6.8 13.5a5.3 5.3 0 0 0 10.4 0H6.8Z"/></symbol>
+  <symbol id="b-yubor" viewBox="0 0 24 24"><path d="M3.4 20.6 21.5 12.9a1 1 0 0 0 0-1.8L3.4 3.4A1 1 0 0 0 2 4.5l2 6.3 9 1.2-9 1.2-2 6.3a1 1 0 0 0 1.4 1.1Z"/></symbol>
+  <symbol id="b-javob" viewBox="0 0 24 24"><path d="M10 8.5V4l-8 7.5L10 19v-4.6c5.5 0 9 1.7 12 5.6-1-6.5-5-11.5-12-11.5Z"/></symbol>
+  <symbol id="b-nusxa" viewBox="0 0 24 24"><path d="M8 2h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2v-2V4H8a2 2 0 0 1 0-2ZM5 6h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="b-belgi" viewBox="0 0 24 24"><path d="m9 18.7-6.2-6.2 1.7-1.7L9 15.3 19.5 4.8l1.7 1.7Z"/></symbol>
+  <symbol id="b-menyu" viewBox="0 0 24 24"><path d="M3 5h18v2.2H3zM3 10.9h18v2.2H3zM3 16.8h18V19H3z"/></symbol>
+  <symbol id="b-strelka" viewBox="0 0 24 24"><path d="m12 16.5-7.5-7.5L6 7.5l6 6 6-6L19.5 9Z"/></symbol>
+</svg>
+<a class="otish" href="#yozuv">Xabar yozishga o‘tish</a>
+<div class="ilova" id="ilova">
+  <div class="chap" id="chap">
+    <nav class="tokcha" aria-label="Bo‘limlar">
+      <button type="button" class="doira" id="t-shaxsiy" aria-label="Shaxsiy xabarlar" data-nom="Shaxsiy xabarlar"><svg><use href="#b-xat"/></svg><span class="nishon" hidden></span></button>
+      <hr>
+      <button type="button" class="doira doira-sayt" id="t-server" aria-label="Diyorbek Sultanov serveri" data-nom="Diyorbek Sultanov"><img src="/assets/img/favicon.svg" alt="" width="48" height="48"><span class="nishon" hidden></span></button>
+      <a class="doira doira-uy" href="/" aria-label="Saytning bosh sahifasi" data-nom="Bosh sahifa"><svg><use href="#b-uy"/></svg></a>
+    </nav>
+    <div class="royxat">
+      <h1 id="royxat-bosh">Diyorbek Sultanov</h1>
+      <nav id="kanallar" class="kanallar" aria-label="Kanallar"></nav>
+      <div class="men"><span class="avatar" id="men-avatar"></span><div><strong id="men-nom">Mehmon</strong><small id="men-holat">Ulanmagan</small></div><button type="button" class="belgi" id="mavzu" aria-label="Mavzuni almashtirish"><svg class="quyosh"><use href="#b-quyosh"/></svg><svg class="oy"><use href="#b-oy"/></svg></button></div>
+    </div>
+  </div>
+  <main class="asosiy" id="asosiy">
+    <header class="bosh">
+      <button type="button" class="belgi faqat-tor" id="och" aria-label="Kanallar ro‘yxati" aria-expanded="false" aria-controls="chap"><svg><use href="#b-menyu"/></svg><span class="nishon" hidden></span></button>
+      <span class="bosh-belgi" id="bosh-belgi"></span><h2 id="bosh-nom">Chat</h2><p id="bosh-mavzu"></p>
+      <button type="button" class="belgi" id="azolar-tugma" aria-label="A’zolar ro‘yxati" aria-expanded="true" aria-controls="azolar"><svg><use href="#b-odamlar"/></svg></button>
+    </header>
+    <div class="orta">
+      <section class="suhbat" aria-label="Suhbat">
+        <p class="uzildi" id="uzildi" role="status" hidden>Jonli ulanish uzildi. Qayta ulanmoqda…</p>
+        <div class="xabarlar" id="xabarlar" role="log" aria-live="polite" aria-label="Xabarlar" tabindex="0"></div>
+        <div class="tekshiruv" id="tekshiruv" hidden><div class="tekshiruv-karta"><h2>Robot emasligingizni tekshiramiz</h2><p>Ro‘yxatdan o‘tish shart emas. Tekshiruv bir marta bo‘ladi, keyin xabarlar ochiladi.</p><div id="turnstile"></div><p class="tekshiruv-xato" id="tekshiruv-xato" role="alert" hidden></p><button type="button" class="asosiy-tugma" id="tekshiruv-qayta" hidden>Qayta urinish</button></div></div>
+        <button type="button" class="pastga" id="pastga" hidden><span></span><svg><use href="#b-strelka"/></svg></button>
+        <p class="xato" id="xato" role="alert" hidden></p>
+        <form class="yozish" id="yozish" autocomplete="off"><label class="yashirin" for="yozuv">Xabar</label><textarea id="yozuv" rows="1" maxlength="2000" enterkeyhint="send" placeholder="Xabar yozing"></textarea><span class="sanoq" id="sanoq" hidden></span><button type="button" class="belgi" id="kulgi" aria-label="Emoji tanlash" popovertarget="emojilar"><svg><use href="#b-kulgi"/></svg></button><button type="submit" class="belgi yubor" id="yubor" aria-label="Yuborish" disabled><svg><use href="#b-yubor"/></svg></button></form>
+        <p class="yozmoqda" id="yozmoqda"></p>
+      </section>
+      <aside class="azolar" id="azolar" aria-label="A’zolar"></aside>
+    </div>
+  </main>
+  <button type="button" class="parda" id="parda" aria-label="Yopish" tabindex="-1" hidden></button>
+</div>
+<div id="emojilar" class="emojilar" popover aria-label="Emoji tanlash"></div>
+<noscript><p class="nojs">Chat ishlashi uchun brauzerda JavaScript yoqilgan bo‘lishi kerak.</p></noscript>
+<script src="/assets/vendor/supabase.js"></script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script><script src="/assets/js/supabase-config.js"></script><script src="/assets/js/chat.js?v=kanallar-1"></script>
 </body></html>
